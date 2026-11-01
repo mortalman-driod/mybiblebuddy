@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bb-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#1e1b18" />
+      <stop offset="50%" stopColor="#2c221a" />
+      <stop offset="100%" stopColor="#15120e" />
+    </linearGradient>
+    <linearGradient id="bb-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#f7d070" />
+      <stop offset="50%" stopColor="#d49b38" />
+      <stop offset="100%" stopColor="#a77218" />
+    </linearGradient>
+    <linearGradient id="bb-pages" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#fffdfa" />
+      <stop offset="100%" stopColor="#ede6d6" />
+    </linearGradient>
+    <linearGradient id="bb-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#e53e3e" />
+      <stop offset="100%" stopColor="#9b1c1c" />
+    </linearGradient>
+  </defs>
+
+  <rect width="192" height="192" rx="42" fill="url(#bb-bg)" />
+  <rect x="6" y="6" width="180" height="180" rx="36" stroke="url(#bb-gold)" stroke-width="3" stroke-opacity="0.65" fill="none" />
+
+  <!-- Radiance circle -->
+  <circle cx="96" cy="74" r="30" fill="#e5b869" fill-opacity="0.25" />
+
+  <!-- Cross -->
+  <path d="M96 32V60M84 42H108" stroke="url(#bb-gold)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Stars -->
+  <path d="M62 46L64 52L70 54L64 56L62 62L60 56L54 54L60 52Z" fill="#f7d070" />
+  <path d="M130 46L132 52L138 54L132 56L130 62L128 56L122 54L128 52Z" fill="#f7d070" />
+
+  <!-- Open Bible Cover -->
+  <path d="M34 146C55 138 78 140 94 146V80C78 74 55 72 34 80V146Z" fill="#3b2b1d" stroke="url(#bb-gold)" stroke-width="3" />
+  <path d="M158 146C137 138 114 140 98 146V80C114 74 137 72 158 80V146Z" fill="#3b2b1d" stroke="url(#bb-gold)" stroke-width="3" />
+
+  <!-- Pages -->
+  <path d="M40 140C60 132 80 134 94 140V76C80 70 60 68 40 76V140Z" fill="url(#bb-pages)" />
+  <line x1="52" y1="88" x2="84" y2="84" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+  <line x1="52" y1="100" x2="84" y2="96" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+  <line x1="52" y1="112" x2="84" y2="108" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+  <line x1="52" y1="124" x2="74" y2="120" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+
+  <path d="M152 140C132 132 112 134 98 140V76C112 70 132 68 152 76V140Z" fill="url(#bb-pages)" />
+  <line x1="110" y1="84" x2="142" y2="88" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+  <line x1="110" y1="96" x2="142" y2="100" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+  <line x1="110" y1="108" x2="142" y2="112" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+  <line x1="110" y1="120" x2="132" y2="124" stroke="#8c7865" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Center spine -->
+  <line x1="96" y1="74" x2="96" y2="146" stroke="#a38f78" stroke-width="4" />
+
+  <!-- Scarlet Bookmark Ribbon -->
+  <path d="M92 70V160L96 152L100 160V70" fill="url(#bb-ribbon)" stroke="#741212" stroke-width="1" />
+</svg>

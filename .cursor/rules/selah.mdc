@@ -1,0 +1,21 @@
+---
+description: Selah project conventions
+alwaysApply: true
+---
+
+# Selah conventions
+- Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Dexie, Zod, Serwist, pnpm.
+- Never rely on memory for library APIs. Check current docs for Next.js 16, Serwist, pdf.js, Dexie, Auth.js, Drizzle, Vercel Blob.
+- Do not use `@vercel/postgres` or `@vercel/kv`. Postgres comes from the Vercel Marketplace (Neon).
+- Client-first: user PDFs and extracted text never leave the device. Do not add upload endpoints for books.
+- All TTS goes through the `TtsEngine` interface. All sound goes through `AudioEngine` and Web Audio `GainNode`s (never `HTMLMediaElement.volume`). All alarms go through `AlarmEngine`.
+- TTS rules: chunk to about 220 chars, one utterance at a time, cancel before speak, watchdog for stalls, pause via cancel and resume by re-speaking, prefer local voices, require a user gesture to start.
+- Bible text: public-domain / open translations only (KJV, WEB, ASV, BSB, YLT). Record licenses in `docs/LICENSES.md`. Verse IDs are OSIS-style (`JHN.3.16`).
+- Audio: only CC0, procedural Web Audio, or owned tracks with license metadata. Never add unlicensed music.
+- Offline: IndexedDB is the source of truth. Never cache authenticated API responses. Audio caching needs Range request support.
+- Heavy libraries (`pdfjs-dist`, `tesseract.js`, `MiniSearch` index) are lazy-loaded in Web Workers.
+- Accessibility: WCAG 2.2 AA, keyboard support, 44 px targets, reduced motion, logical CSS properties.
+- No new dependency without stating why and the bundle-size impact.
+- No `any`. Validate all server input with Zod. Scope every database query by user id.
+- Before finishing a task: run `pnpm lint`, `pnpm typecheck`, `pnpm test`. Summarize what to test manually on a real phone.
+- Log significant decisions in `docs/DECISIONS.md`.

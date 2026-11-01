@@ -1,0 +1,322 @@
+[
+  {
+    "page_number": 1,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "test_paper",
+    "start_of_new_subject": false,
+    "notes": "Grammar test questions covering plurals, past tense verbs, and reading comprehension section heading."
+  },
+  {
+    "page_number": 2,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "test_paper",
+    "start_of_new_subject": false,
+    "notes": "Grammar, essay prompt, and phonetic transcription table exercise."
+  },
+  {
+    "page_number": 3,
+    "subject_name": "English Language",
+    "class_level": "Basic 3",
+    "page_type": "test_paper",
+    "start_of_new_subject": true,
+    "notes": "New section header 'BASIC THREE'. Test paper on regular/irregular verbs, vowel sounds, and plurals."
+  },
+  {
+    "page_number": 4,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "test_paper",
+    "start_of_new_subject": false,
+    "notes": "Continuation of test covering sentence construction with adverb hints and reading comprehension."
+  },
+  {
+    "page_number": 5,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "test_paper",
+    "start_of_new_subject": false,
+    "notes": "Grammar test on types of verbs and sentence intonation."
+  },
+  {
+    "page_number": 6,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "test_paper",
+    "start_of_new_subject": false,
+    "notes": "Phonetics and grammar test covering auxiliary verbs, voiced/voiceless sounds, silent letters, and essay composition."
+  },
+  {
+    "page_number": 7,
+    "subject_name": "English Language",
+    "class_level": "Basic 5",
+    "page_type": "test_paper",
+    "start_of_new_subject": true,
+    "notes": "New section header 'BASIC FIVE'. Test on direct/indirect requests, intonation, and transitive/intransitive verbs."
+  },
+  {
+    "page_number": 8,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "test_paper",
+    "start_of_new_subject": false,
+    "notes": "Continuation of test paper with transcription/spelling blanks and reading comprehension section heading."
+  },
+  {
+    "page_number": 9,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains questions on putting words in alphabetical order and filling gaps with correct phonics sounds."
+  },
+  {
+    "page_number": 10,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains multiple-choice questions on identifying nouns and essay writing prompts."
+  },
+  {
+    "page_number": 11,
+    "subject_name": "English Language",
+    "class_level": "Basic 1",
+    "page_type": "exam",
+    "start_of_new_subject": true,
+    "notes": "Start of Basic One English Language exam covering vowel sounds, naming words, phonetic sounds, and word types."
+  },
+  {
+    "page_number": 12,
+    "subject_name": "English Language",
+    "class_level": "Basic 1",
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains questions on proper nouns and reading comprehension."
+  },
+  {
+    "page_number": 13,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains exercises on providing words for phonetic sounds and completing an irregular verb tenses table."
+  },
+  {
+    "page_number": 14,
+    "subject_name": "English Language",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains multiple-choice questions on speech sounds, past tenses, vowel sounds, and a composition prompt."
+  },
+  {
+    "page_number": 15,
+    "subject_name": "English Language",
+    "class_level": "Basic 4",
+    "page_type": "exam",
+    "start_of_new_subject": true,
+    "notes": "Start of Basic 4 English Language exam covering monophthongs, irregular verbs, vowel sounds, and proper nouns."
+  },
+  {
+    "page_number": 16,
+    "subject_name": "English Language",
+    "class_level": "Basic 4",
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains definition of adverbs, listing adverbs and adjectives, phonetic sounds, and reading comprehension."
+  },
+  {
+    "page_number": 17,
+    "subject_name": "English",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains multiple-choice English vocabulary questions and an essay prompt."
+  },
+  {
+    "page_number": 18,
+    "subject_name": "English",
+    "class_level": "Basic 2",
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains English phonetics and grammar questions with header Basic 2."
+  },
+  {
+    "page_number": 19,
+    "subject_name": "English",
+    "class_level": null,
+    "page_type": "title_page",
+    "start_of_new_subject": true,
+    "notes": "Title page with English written vertically across the page."
+  },
+  {
+    "page_number": 20,
+    "subject_name": "Rhymes",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": true,
+    "notes": "Contains fill-in-the-blank questions under the heading Rhymes."
+  },
+  {
+    "page_number": 21,
+    "subject_name": "Nursery Science",
+    "class_level": "Nursery",
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains diagrams and body part identification questions."
+  },
+  {
+    "page_number": 22,
+    "subject_name": "Nursery Science",
+    "class_level": "Nursery",
+    "page_type": "exam",
+    "start_of_new_subject": true,
+    "notes": "Contains multiple-choice questions titled Nursery Science."
+  },
+  {
+    "page_number": 23,
+    "subject_name": "Knowing God",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": false,
+    "notes": "Contains drawing and coloring activities related to religious studies."
+  },
+  {
+    "page_number": 24,
+    "subject_name": "Knowing God",
+    "class_level": null,
+    "page_type": "exam",
+    "start_of_new_subject": true,
+    "notes": "Contains multiple-choice questions and essay prompt under the header Knowing God."
+  },
+  {
+    "page_number": 25,
+    "subject_name": "Social Habits",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": false,
+    "notes": "Questions continuing from previous page about family members and personal identification."
+  },
+  {
+    "page_number": 26,
+    "subject_name": "Social Habits",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": true,
+    "notes": "Subject title 'Social Habits' with multiple-choice questions on family, home, cleaning tools, and a drawing task."
+  },
+  {
+    "page_number": 27,
+    "subject_name": "Health Habits",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": false,
+    "notes": "Illustration of a face with arrows to label body parts and question asking to list body parts."
+  },
+  {
+    "page_number": 28,
+    "subject_name": "Health Habits",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": true,
+    "notes": "Subject title 'Health Habits' with multiple choice questions on personal hygiene and short answer essay section."
+  },
+  {
+    "page_number": 29,
+    "subject_name": "Pattern Formation",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": false,
+    "notes": "Motor skills exercises for tracing strokes, dashes, and scribbling."
+  },
+  {
+    "page_number": 30,
+    "subject_name": "Pattern Formation",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": true,
+    "notes": "Subject title 'Pattern Formation' featuring scribbling and line tracing exercises."
+  },
+  {
+    "page_number": 31,
+    "subject_name": "Pattern Formation",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": false,
+    "notes": "Identification and coloring exercises featuring objects like pencil, spoon, flower, and tree."
+  },
+  {
+    "page_number": 32,
+    "subject_name": "Creative Arts",
+    "class_level": null,
+    "page_type": "exercise",
+    "start_of_new_subject": true,
+    "notes": "Subject title 'Creative Arts' with questions on shape identification, coloring circles red, matching shapes, and coloring stars yellow."
+  },
+  {
+    "page_number": 33,
+    "subject_name": "Literacy",
+    "class_level": null,
+    "page_type": "exam_paper",
+    "start_of_new_subject": false,
+    "notes": "Literacy assessment continuation featuring letter tracing and coloring activities."
+  },
+  {
+    "page_number": 34,
+    "subject_name": "Literacy",
+    "class_level": null,
+    "page_type": "exam_paper",
+    "start_of_new_subject": true,
+    "notes": "First page of Literacy assessment with multiple-choice questions on letter recognition."
+  },
+  {
+    "page_number": 35,
+    "subject_name": "Numeracy",
+    "class_level": null,
+    "page_type": "exam_paper",
+    "start_of_new_subject": false,
+    "notes": "Numeracy assessment continuation featuring line matching and counting/coloring activities."
+  },
+  {
+    "page_number": 36,
+    "subject_name": "Numeracy",
+    "class_level": null,
+    "page_type": "exam_paper",
+    "start_of_new_subject": true,
+    "notes": "First page of Numeracy assessment with multiple-choice questions on number sequence and counting."
+  },
+  {
+    "page_number": 37,
+    "subject_name": "Numeracy",
+    "class_level": null,
+    "page_type": "exam_paper",
+    "start_of_new_subject": false,
+    "notes": "Duplicate photo capture of the first page of the Numeracy assessment."
+  },
+  {
+    "page_number": 38,
+    "subject_name": "Phonics",
+    "class_level": null,
+    "page_type": "exam_paper",
+    "start_of_new_subject": false,
+    "notes": "Phonics assessment continuation featuring matching letters to pictures and coloring exercises."
+  },
+  {
+    "page_number": 39,
+    "subject_name": "Phonics",
+    "class_level": null,
+    "page_type": "exam_paper",
+    "start_of_new_subject": true,
+    "notes": "First page of Phonics section titled Phonics Objectives with multiple-choice questions and letter tracing."
+  },
+  {
+    "page_number": 40,
+    "subject_name": null,
+    "class_level": null,
+    "page_type": "cover",
+    "start_of_new_subject": false,
+    "notes": "Back cover of the Vista Campus notebook."
+  }
+]

@@ -1,0 +1,322 @@
+[
+  {
+    "page_number": 1,
+    "subject_name": null,
+    "class_level": "Basic 4",
+    "page_type": "cover",
+    "start_of_new_subject": false,
+    "notes": "Front cover of the examination notebook with 'Test/Exams' written. Includes fields for Name, Class (Basic 4), Subject, and School (L4)."
+  },
+  {
+    "page_number": 2,
+    "subject_name": null,
+    "class_level": null,
+    "page_type": "title",
+    "start_of_new_subject": false,
+    "notes": "Title page with 'First Term Examination' written on ruled paper."
+  },
+  {
+    "page_number": 3,
+    "subject_name": "Social Studies",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Objective questions 1-9 for Social Studies."
+  },
+  {
+    "page_number": 4,
+    "subject_name": "Social Studies",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Objective questions 10-15 for Social Studies."
+  },
+  {
+    "page_number": 5,
+    "subject_name": "Social Studies",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Essay questions 1-5 for Social Studies."
+  },
+  {
+    "page_number": 6,
+    "subject_name": "Basic Science",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Objective questions 1-8 for Basic Science."
+  },
+  {
+    "page_number": 7,
+    "subject_name": "Basic Science",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Basic Science multiple-choice questions 9 to 15 covering animal development, properties of water, wetlands, and metamorphosis."
+  },
+  {
+    "page_number": 8,
+    "subject_name": "Basic Science",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Basic Science essay questions 1 to 5 covering metamorphosis, evaporation/condensation, uses of water, and changes."
+  },
+  {
+    "page_number": 9,
+    "subject_name": "History",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "History title and multiple-choice questions 1 to 6 on Nigerian federal capitals, amalgamation, and heroes."
+  },
+  {
+    "page_number": 10,
+    "subject_name": "History",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "History multiple-choice questions 7 to 14 covering female heroes, Nigerian leaders, protectorates, and regions/states."
+  },
+  {
+    "page_number": 11,
+    "subject_name": "History",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "History objective question 15 followed by essay questions 1 to 3 regarding the federal capital, historical leaders, and protectorates."
+  },
+  {
+    "page_number": 12,
+    "subject_name": "History",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "History essay questions 4 and 5 covering state creation and early regions of Nigeria."
+  },
+  {
+    "page_number": 13,
+    "subject_name": "Civic Education",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Multiple-choice objective questions 1 to 9 covering government, rulers, and Nigerian state structure."
+  },
+  {
+    "page_number": 14,
+    "subject_name": "Civic Education",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Multiple-choice objective questions 10 to 15 covering traditional rulers, communalism, values, and culture."
+  },
+  {
+    "page_number": 15,
+    "subject_name": "Civic Education",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Theory/essay questions 1 to 5 on forms of government, communalism, values, ethnocentrism, and democracy."
+  },
+  {
+    "page_number": 16,
+    "subject_name": "Verbal Reasoning",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Verbal Reasoning questions 1 to 20 including word classification, compound words, anagrams, and verb tense."
+  },
+  {
+    "page_number": 17,
+    "subject_name": "Verbal Reasoning",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Verbal Reasoning questions 21 to 30 focusing on prefixes and word analogies/relationships."
+  },
+  {
+    "page_number": 18,
+    "subject_name": "Quantitative Reasoning",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Quantitative Reasoning questions 1 to 7 with sample patterns using triangular and circular quadrant number puzzles."
+  },
+  {
+    "page_number": 19,
+    "subject_name": "Quantitative Reasoning",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Quantitative reasoning questions 8 to 15 with sample-based arithmetic puzzles."
+  },
+  {
+    "page_number": 20,
+    "subject_name": "Quantitative Reasoning",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Quantitative reasoning questions 16 to 30 involving number puzzles and place value decomposition."
+  },
+  {
+    "page_number": 21,
+    "subject_name": "CCA",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Cultural and Creative Art section with multiple-choice questions 1 to 10."
+  },
+  {
+    "page_number": 22,
+    "subject_name": "CCA",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Cultural and Creative Art multiple-choice questions 11 to 15."
+  },
+  {
+    "page_number": 23,
+    "subject_name": "CCA",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Cultural and Creative Art essay questions 1 to 5 covering elements of design, visual art, and Nigerian artworks."
+  },
+  {
+    "page_number": 24,
+    "subject_name": "PHE",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Physical and Health Education multiple-choice questions 1 to 9 on football, table tennis, and locomotor movements."
+  },
+  {
+    "page_number": 25,
+    "subject_name": "PHE",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "PHE objective questions 10 to 15 on non-locomotor movements, middle/long distance races, volleyball, and basketball."
+  },
+  {
+    "page_number": 26,
+    "subject_name": "PHE",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "PHE essay questions 1 to 5 on football, table tennis skills, long-distance races, and locomotor/non-locomotor movements."
+  },
+  {
+    "page_number": 27,
+    "subject_name": "IT",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Information Technology title and objective questions 1 to 12 on hardware, input devices, CPU, and computer properties."
+  },
+  {
+    "page_number": 28,
+    "subject_name": "IT",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Information Technology objective questions 13 to 15 (true/false) on computer speed and input devices."
+  },
+  {
+    "page_number": 29,
+    "subject_name": "IT",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Information Technology essay questions 1 to 5 on hardware, input/output devices, computer advantages, data, and information."
+  },
+  {
+    "page_number": 30,
+    "subject_name": "Mathematics",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Mathematics title and objective questions 1 to 10 covering place value, 6-digit numbers, successors, word problems, and Roman numerals."
+  },
+  {
+    "page_number": 31,
+    "subject_name": "Mathematics",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Mathematics multiple-choice questions 11 to 15 covering Roman numerals, factors, and prime factors."
+  },
+  {
+    "page_number": 32,
+    "subject_name": "Mathematics",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Mathematics essay section with questions 1 to 3 covering Roman numerals, fractions, and H.C.F."
+  },
+  {
+    "page_number": 33,
+    "subject_name": "Mathematics",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Continuation of Mathematics essay questions (questions 4 and 5) covering numbers in words and figures, place value, and expansion."
+  },
+  {
+    "page_number": 34,
+    "subject_name": "Pre-Vocational Studies",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Pre-Vocational Studies heading and objective questions 1 to 9 covering agriculture and soil types."
+  },
+  {
+    "page_number": 35,
+    "subject_name": "Pre-Vocational Studies",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Continuation of Pre-Vocational Studies objective questions 10 to 15 on erosion, overgrazing, and agricultural careers."
+  },
+  {
+    "page_number": 36,
+    "subject_name": "Pre-Vocational Studies",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Pre-Vocational Studies essay questions 1 to 4 on soil, erosion, and agriculture."
+  },
+  {
+    "page_number": 37,
+    "subject_name": "Pre-Vocational Studies",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "Continuation of essay question 5 (parts a and b) on agriculture in Nigeria and examples of crops."
+  },
+  {
+    "page_number": 38,
+    "subject_name": "CRS",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": true,
+    "notes": "Title 'C.R.S' and objective questions 1 to 8."
+  },
+  {
+    "page_number": 39,
+    "subject_name": "CRS",
+    "class_level": null,
+    "page_type": "objective_questions",
+    "start_of_new_subject": false,
+    "notes": "Continuation of C.R.S objective questions 9 to 15 (multiple choice and True/False)."
+  },
+  {
+    "page_number": 40,
+    "subject_name": "CRS",
+    "class_level": null,
+    "page_type": "essay_questions",
+    "start_of_new_subject": false,
+    "notes": "C.R.S Essay section with questions 1 to 5."
+  }
+]
