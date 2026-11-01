@@ -19,6 +19,23 @@ export interface CuratedVoiceProfile {
 
 export const CURATED_VOICE_PROFILES: CuratedVoiceProfile[] = [
   {
+    voiceURI: 'voxchronos:announcer-studio-master:lagos-nigerian',
+    name: '🎙️ Announcer — Golden Age Studio Master',
+    gender: 'male',
+    lang: 'en-NG',
+    pitchMultiplier: 0.84,
+    rateMultiplier: 0.92,
+    preferredKeywords: [
+      'abeo',
+      'nigerian',
+      'andrew',
+      'christopher',
+      'ryan',
+      'google uk english male',
+      'daniel',
+    ],
+  },
+  {
     voiceURI: 'preset:caleb-pastor',
     name: '🎙️ Pastor Caleb — Warm Pastoral Cadence',
     gender: 'male',

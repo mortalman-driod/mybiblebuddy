@@ -59,7 +59,8 @@ function resolveStudioNeuralVoice(
   const loc = (localeCode || 'en-GB').toLowerCase();
 
   let basePitchHz = 0;
-  if (personaId === 'julian-male-bass') basePitchHz = -8;
+  if (personaId === 'announcer-studio-master') basePitchHz = -6;
+  else if (personaId === 'julian-male-bass') basePitchHz = -8;
   else if (personaId === 'marcus-male-baritone') basePitchHz = -4;
   else if (personaId === 'liam-male-tenor') basePitchHz = 2;
   else if (personaId === 'elena-female-contralto') basePitchHz = -5;
@@ -91,7 +92,9 @@ function resolveStudioNeuralVoice(
   if (loc.startsWith('en-us')) {
     if (gender === 'male') {
       const v =
-        personaId === 'julian-male-bass'
+        personaId === 'announcer-studio-master'
+          ? 'en-US-AndrewNeural'
+          : personaId === 'julian-male-bass'
           ? 'en-US-EricNeural'
           : personaId === 'liam-male-tenor'
           ? 'en-US-GuyNeural'
@@ -168,7 +171,9 @@ function resolveStudioNeuralVoice(
   // Default: en-GB Received Pronunciation
   if (gender === 'male') {
     const v =
-      personaId === 'julian-male-bass'
+      personaId === 'announcer-studio-master'
+        ? 'en-GB-RyanNeural'
+        : personaId === 'julian-male-bass'
         ? 'en-GB-ThomasNeural'
         : 'en-GB-RyanNeural';
     return { voice: v, lang: 'en-GB', pitch, rate, volume };

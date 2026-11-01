@@ -145,6 +145,22 @@ export const VOXCHRONOS_PERSONAS: VoxChronosVoicePersona[] = [
     baseWarmth: 68,
     baseCrispness: 92,
   },
+  {
+    id: 'announcer-studio-master',
+    name: 'Announcer — Golden Age Studio Master',
+    shortName: 'Announcer',
+    studioCode: 'VC-ANNOUNCER-M4',
+    internalVoiceCode: 'Fenrir',
+    gender: 'male',
+    registerLabel: 'Dramatic Orator Baritone',
+    fundamentalFreqHz: [110, 160],
+    formantSignature: 'F1 450Hz · F2 1520Hz · F3 2600Hz',
+    timbreSummary: 'Resonant, authoritative, broadcast-grade orator timbre with commanding sacred presence, trained with custom Colab acoustic prompt embeddings',
+    recommendedRole: 'Sacred Scripture Narration, Epic Devotionals, Biblical Lector & Audiobooks',
+    avatarEmoji: '🎙️',
+    baseWarmth: 86,
+    baseCrispness: 91,
+  },
 ];
 
 export const VOXCHRONOS_ACCENTS: VoxChronosAccentProfile[] = [
