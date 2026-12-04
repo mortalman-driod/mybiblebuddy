@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>My Bible Buddy — Offline</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f4ec;
+      --card: #fffdf8;
+      --ink: #2b2118;
+      --muted: #6e5b49;
+      --accent: #8c5a2b;
+      --border: rgba(140, 90, 43, 0.22);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16120e;
+        --card: #211a14;
+        --ink: #f5ede1;
+        --muted: #b8a694;
+        --accent: #c58a4b;
+        --border: rgba(197, 138, 75, 0.24);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    .badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin: 0 auto 16px;
+      background: rgba(140, 90, 43, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn:active {
+      opacity: 0.88;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">📖</div>
+    <h1>Waiting for Connection</h1>
+    <p>
+      My Bible Buddy could not reach the server on this first load.
+      Once loaded with internet, your Bibles, devotionals, and classics are cached for offline reading.
+    </p>
+    <button class="btn" onclick="window.location.replace('https://mybiblebuddy.vercel.app/')">
+      Retry Connection
+    </button>
+  </main>
+</body>
+</html>

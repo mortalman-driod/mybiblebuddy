@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="parchment_bg">#F8F4EC</color>
+    <color name="dark_bg">#16120E</color>
+    <color name="brand_gold">#8C5A2B</color>
+    <color name="brand_ink">#2B2118</color>
+    <color name="ic_launcher_background">#F8F4EC</color>
+</resources>

@@ -361,7 +361,7 @@ export function createAudioBlob(
     rawBytes[3] === 0x46
   ) {
     return {
-      blob: new Blob([rawBytes.buffer as ArrayBuffer], { type: 'audio/wav' }),
+      blob: new Blob([rawBytes.slice()], { type: 'audio/wav' }),
       mimeType: 'audio/wav',
     };
   }
@@ -373,7 +373,7 @@ export function createAudioBlob(
       (rawBytes[0] === 0xff && (rawBytes[1] & 0xe0) === 0xe0))
   ) {
     return {
-      blob: new Blob([rawBytes.buffer as ArrayBuffer], { type: 'audio/mpeg' }),
+      blob: new Blob([rawBytes.slice()], { type: 'audio/mpeg' }),
       mimeType: 'audio/mpeg',
     };
   }
@@ -381,7 +381,7 @@ export function createAudioBlob(
   // Wrapped PCM WAVE
   const validWav = ensureValidWavBytes(rawBytes, sampleRate);
   return {
-    blob: new Blob([validWav.buffer as ArrayBuffer], { type: 'audio/wav' }),
+    blob: new Blob([validWav.slice()], { type: 'audio/wav' }),
     mimeType: 'audio/wav',
   };
 }

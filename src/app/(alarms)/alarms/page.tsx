@@ -62,6 +62,7 @@ export default function AlarmsPage() {
       dirty: 1,
     };
     await db.alarms.put(newAlarm);
+    await getAlarmEngine().syncAlarmsToNative();
     await loadAlarms();
   };
 
@@ -71,11 +72,13 @@ export default function AlarmsPage() {
       updatedAt: Date.now(),
       dirty: 1,
     });
+    await getAlarmEngine().syncAlarmsToNative();
     await loadAlarms();
   };
 
   const handleDeleteAlarm = async (id: string) => {
     await db.alarms.delete(id);
+    await getAlarmEngine().syncAlarmsToNative();
     await loadAlarms();
   };
 

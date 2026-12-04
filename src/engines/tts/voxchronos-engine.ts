@@ -180,6 +180,12 @@ export class VoxChronosTtsEngine implements TtsEngine {
     this.rate = Math.max(0.5, Math.min(2.0, rate));
     if (this.deckA) this.deckA.playbackRate = this.rate;
     if (this.deckB) this.deckB.playbackRate = this.rate;
+    if (typeof window !== 'undefined') {
+      const bridge = (window as unknown as {
+        MyBibleBuddyNative?: { setPlaybackRate?: (r: number) => void };
+      }).MyBibleBuddyNative;
+      bridge?.setPlaybackRate?.(this.rate);
+    }
   }
 
   public setPitch(pitch: number): void {
@@ -315,6 +321,13 @@ export class VoxChronosTtsEngine implements TtsEngine {
   }
 
   private cleanupDecks(): void {
+    if (typeof window !== 'undefined') {
+      const bridge = (window as unknown as {
+        MyBibleBuddyNative?: { stopAudio?: () => void; stopTts?: () => void };
+      }).MyBibleBuddyNative;
+      bridge?.stopAudio?.();
+      bridge?.stopTts?.();
+    }
     if (this.deckA) {
       this.deckA.onended = null;
       this.deckA.onerror = null;

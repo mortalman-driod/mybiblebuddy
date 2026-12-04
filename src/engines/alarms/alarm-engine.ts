@@ -38,12 +38,30 @@ export class AlarmEngine {
     const count = await db.alarms.count();
     if (count === 0) {
       await db.alarms.bulkPut(DEFAULT_STARTER_ALARMS);
+      await this.syncAlarmsToNative();
       return DEFAULT_STARTER_ALARMS;
     }
-    return db.alarms.toArray();
+    const all = await db.alarms.toArray();
+    await this.syncAlarmsToNative();
+    return all;
+  }
+
+  public async syncAlarmsToNative(): Promise<void> {
+    if (typeof window === 'undefined') return;
+    const bridge = (window as unknown as {
+      MyBibleBuddyNative?: { syncAlarmsJson?: (json: string) => void };
+    }).MyBibleBuddyNative;
+    if (!bridge?.syncAlarmsJson) return;
+    try {
+      const alarms = await db.alarms.toArray();
+      bridge.syncAlarmsJson(JSON.stringify(alarms));
+    } catch {
+      // Ignore native sync error
+    }
   }
 
   public startScheduler(): void {
+    void this.syncAlarmsToNative();
     if (this.checkInterval) return;
     void this.checkDueAlarms();
     this.checkInterval = setInterval(() => {
@@ -138,7 +156,23 @@ export class AlarmEngine {
   }
 
   private async sendSystemNotification(alarm: ReadingAlarm): Promise<void> {
-    if (typeof window === 'undefined' || !('Notification' in window)) return;
+    if (typeof window === 'undefined') return;
+
+    const nativeBridge = (window as unknown as {
+      MyBibleBuddyNative?: {
+        showAlarmNotification?: (id: string, label: string, actionType: string) => void;
+      };
+    }).MyBibleBuddyNative;
+    if (nativeBridge?.showAlarmNotification) {
+      try {
+        nativeBridge.showAlarmNotification(alarm.id, alarm.label, alarm.actionType);
+        return;
+      } catch {
+        // Fall through to Web Notification API
+      }
+    }
+
+    if (!('Notification' in window)) return;
     if (Notification.permission !== 'granted') return;
 
     const bodyText =
