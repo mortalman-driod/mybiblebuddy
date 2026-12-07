@@ -29,6 +29,9 @@ export function GlobalMeditationAudio() {
   const [activeYtId, setActiveYtId] = useState<string | null>(null);
   const [showSleepMenu, setShowSleepMenu] = useState(false);
   const [sleepRemainingSecs, setSleepRemainingSecs] = useState<number | null>(null);
+  const isPlayingRef = useRef(player.isPlaying);
+  isPlayingRef.current = player.isPlaying;
+  const userPausedAtRef = useRef(0);
 
   // Load saved playlist on initial mount
   useEffect(() => {
@@ -193,7 +196,22 @@ export function GlobalMeditationAudio() {
 
   // Handle Play/Pause toggles across both Local Audio and YouTube Streams
   useEffect(() => {
-    if (!currentTrack) return;
+    if (!currentTrack) {
+      const bridge = (window as unknown as {
+        MyBibleBuddyNative?: { setBackgroundMediaState?: (active: boolean, title: string, artist: string) => void };
+      }).MyBibleBuddyNative;
+      bridge?.setBackgroundMediaState?.(false, '', '');
+      return;
+    }
+
+    const bridge = (window as unknown as {
+      MyBibleBuddyNative?: { setBackgroundMediaState?: (active: boolean, title: string, artist: string) => void };
+    }).MyBibleBuddyNative;
+    bridge?.setBackgroundMediaState?.(
+      player.isPlaying,
+      currentTrack.title || 'Sanctuary Worship & Meditation',
+      currentTrack.channelTitle || 'My Bible Buddy Sanctuary'
+    );
 
     if (currentTrack.sourceType === 'youtube') {
       const audioEl = audioRef.current;
@@ -203,6 +221,7 @@ export function GlobalMeditationAudio() {
         }
         postToYoutube('playVideo');
       } else {
+        userPausedAtRef.current = Date.now();
         if (audioEl && !audioEl.paused) {
           audioEl.pause();
         }
@@ -219,11 +238,12 @@ export function GlobalMeditationAudio() {
         void audioEl.play().catch(() => player.setIsPlaying(false));
       }
     } else {
+      userPausedAtRef.current = Date.now();
       if (!audioEl.paused) {
         audioEl.pause();
       }
     }
-  }, [player.isPlaying]);
+  }, [player.isPlaying, currentTrack]);
 
   // Handle Seek requests from UI
   useEffect(() => {
@@ -294,7 +314,14 @@ export function GlobalMeditationAudio() {
           } else if (data.info === 1) {
             if (!player.isPlaying) player.setIsPlaying(true);
           } else if (data.info === 2) {
-            if (player.isPlaying) player.setIsPlaying(false);
+            const recentlyPausedByUser = Date.now() - userPausedAtRef.current < 1500;
+            const inApk = Boolean((window as unknown as { MyBibleBuddyNative?: { isAndroidApk?: () => boolean } }).MyBibleBuddyNative?.isAndroidApk?.());
+            if ((document.visibilityState === 'hidden' || inApk) && isPlayingRef.current && !recentlyPausedByUser) {
+              // Brave background-play safeguard: keep YouTube playing when app goes to background or screen locks
+              postToYoutube('playVideo');
+            } else if (player.isPlaying) {
+              player.setIsPlaying(false);
+            }
           }
         } else if (data.event === 'infoDelivery' && data.info) {
           if (typeof data.info.currentTime === 'number') {
@@ -403,7 +430,10 @@ export function GlobalMeditationAudio() {
       });
 
       navigator.mediaSession.setActionHandler('play', () => player.play());
-      navigator.mediaSession.setActionHandler('pause', () => player.pause());
+      navigator.mediaSession.setActionHandler('pause', () => {
+        userPausedAtRef.current = Date.now();
+        player.pause();
+      });
       navigator.mediaSession.setActionHandler('nexttrack', () =>
         player.nextTrack()
       );
@@ -413,6 +443,20 @@ export function GlobalMeditationAudio() {
     } catch {
       // Ignore mediaSession errors on unsupported platforms
     }
+
+    (window as unknown as { __mbbAppMediaCommand?: (cmd: string) => void }).__mbbAppMediaCommand = (cmd: string) => {
+      if (cmd === 'pause') {
+        userPausedAtRef.current = Date.now();
+        player.pause();
+      } else if (cmd === 'play') {
+        player.play();
+      } else if (cmd === 'next') {
+        void player.nextTrack();
+      } else if (cmd === 'stop') {
+        userPausedAtRef.current = Date.now();
+        player.pause();
+      }
+    };
   }, [currentTrack]);
 
   const handleTimeUpdate = () => {

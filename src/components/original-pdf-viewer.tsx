@@ -38,6 +38,7 @@ import {
   getBookPdfUrl,
 } from '@/modules/library/offline-books';
 import { primeSpeechAndAudio } from '@/lib/sound-feedback';
+import { PdfPageCard, type PdfSelectionState } from '@/components/pdf-page-card';
 
 interface OriginalPdfViewerProps {
   book: Book;
@@ -102,11 +103,7 @@ const HIGHLIGHT_COLOR_CONFIG: Array<{
 
 const COLOR_MAP = new Map(HIGHLIGHT_COLOR_CONFIG.map((c) => [c.id, c]));
 
-interface SelectionState {
-  text: string;
-  rects: Array<{ x: number; y: number; width: number; height: number }>;
-  position: { top: number; left: number };
-}
+type SelectionState = PdfSelectionState;
 
 /**
  * Fuzzy matches the target sentence or highlight quote inside a list of page paragraphs
@@ -160,16 +157,20 @@ export function OriginalPdfViewer({
   onPageChange,
 }: OriginalPdfViewerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const pageContainerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const textLayerRef = useRef<HTMLDivElement | null>(null);
+  const scrollAreaRef = useRef<HTMLDivElement | null>(null);
+  const pageNodesRef = useRef<Map<number, HTMLDivElement>>(new Map());
+  const pageParagraphsMapRef = useRef<Map<number, string[]>>(new Map());
+  const isProgrammaticScrollRef = useRef<boolean>(false);
+  const programmaticScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const initialScrollDoneRef = useRef<boolean>(false);
+  const scrollRafRef = useRef<number | null>(null);
 
   const [pdfDoc, setPdfDoc] = useState<any>(null);
   const [numPages, setNumPages] = useState<number>(book.pageCount || 1);
   const [currentPage, setCurrentPage] = useState<number>(Math.max(1, initialPage));
   const [scale, setScale] = useState<number>(1.2);
+  const [containerWidth, setContainerWidth] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
-  const [rendering, setRendering] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [inAppFrameMode, setInAppFrameMode] = useState<boolean>(false);
   const [inAppFrameUrl, setInAppFrameUrl] = useState<string>('');
@@ -428,146 +429,159 @@ export function OriginalPdfViewer({
     };
   }, [book, retryNonce]);
 
-  // Render current page onto Canvas and attach TextLayer
-  const renderPage = useCallback(
-    async (pageNum: number) => {
-      if (!pdfDoc || !canvasRef.current) return;
-      try {
-        setRendering(true);
-        setSelectionData(null);
-        setSelectedHighlight(null);
-
-        const page = await pdfDoc.getPage(pageNum);
-        const canvas = canvasRef.current;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        // Auto calculate scale for container width
-        let currentScale = scale;
-        if (containerRef.current) {
-          const containerWidth = containerRef.current.clientWidth - 32;
-          const unscaledViewport = page.getViewport({ scale: 1 });
-          if (containerWidth > 0 && unscaledViewport.width > 0) {
-            if (window.innerWidth < 640) {
-              currentScale = Math.min(scale, containerWidth / unscaledViewport.width);
-            }
-          }
-        }
-
-        const dpr = window.devicePixelRatio || 1;
-        const viewport = page.getViewport({ scale: currentScale });
-
-        const displayWidth = Math.floor(viewport.width);
-        const displayHeight = Math.floor(viewport.height);
-
-        setPageSize({ width: displayWidth, height: displayHeight });
-
-        canvas.width = Math.floor(viewport.width * dpr);
-        canvas.height = Math.floor(viewport.height * dpr);
-        canvas.style.width = `${displayWidth}px`;
-        canvas.style.height = `${displayHeight}px`;
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const renderContext = {
-          canvasContext: ctx,
-          viewport,
-        };
-
-        await page.render(renderContext).promise;
-
-        // Render PDF.js TextLayer over canvas so text is selectable
-        const textContent = await page.getTextContent();
-        if (textLayerRef.current) {
-          textLayerRef.current.innerHTML = '';
-          textLayerRef.current.style.width = `${displayWidth}px`;
-          textLayerRef.current.style.height = `${displayHeight}px`;
-
-          const pdfjs = await import('pdfjs-dist');
-          if (pdfjs.TextLayer) {
-            const textLayer = new pdfjs.TextLayer({
-              textContentSource: textContent,
-              container: textLayerRef.current,
-              viewport,
-            });
-            await textLayer.render();
-          }
-        }
-
-        // Extract sentences/paragraphs for Voice Reader (TTS)
-        const rawStrings: string[] = [];
-        for (const item of textContent.items) {
-          if ('str' in item && typeof item.str === 'string') {
-            const trimmed = item.str.trim();
-            if (trimmed) rawStrings.push(trimmed);
-          }
-        }
-
-        const fullPageText = rawStrings.join(' ').replace(/\s+/g, ' ').trim();
-        const paras = fullPageText
-          ? fullPageText
-              .split(/(?<=[.!?])\s+/)
-              .filter((s) => s.trim().length > 0)
-          : [];
-        setPageTextParagraphs(paras);
-        setRendering(false);
-        onPageChange?.(pageNum, pdfDoc.numPages);
-
-        // Check if there is an active voice reading request for this newly loaded page!
-        if (pendingReadTargetRef.current && pendingReadTargetRef.current.page === pageNum) {
-          const req = pendingReadTargetRef.current;
-          pendingReadTargetRef.current = null;
-
-          if (paras.length === 0) {
-            // If this page has no text (e.g. blank page or illustration), skip to next page
-            if (pageNum < pdfDoc.numPages && continuousReadingRef.current) {
-              pendingReadTargetRef.current = { page: pageNum + 1, snippet: '__PAGE_TOP__' };
-              setTimeout(() => {
-                setCurrentPage(pageNum + 1);
-              }, 400);
-            }
-          } else {
-            let parasToSpeak = paras;
-            if (req.snippet && req.snippet !== '__PAGE_TOP__') {
-              const startIdx = findStartingParagraphIndex(paras, req.snippet);
-              parasToSpeak = paras.slice(startIdx);
-            }
-
-            if (parasToSpeak.length > 0) {
-              setIsReadingCurrentPage(true);
-              setContinuousReading(true);
-
-              const currentChList = chaptersRef.current;
-              const activeCh = currentChList.find((c, idx) => {
-                const nextC = currentChList[idx + 1];
-                if (!nextC) return pageNum >= c.pageNumber;
-                return pageNum >= c.pageNumber && pageNum < nextC.pageNumber;
-              });
-
-              void ttsRef.current.speakParagraphs({
-                title: activeCh ? `${bookRef.current.title} — ${activeCh.title}` : `${bookRef.current.title} (Page ${pageNum})`,
-                subtitle: bookRef.current.author || 'Christian Classics',
-                sourceKind: 'book',
-                sourceId: bookRef.current.id,
-                chapterIndex: activeCh?.pageNumber || pageNum,
-                paragraphs: parasToSpeak,
-              });
-            }
-          }
-        }
-      } catch (err) {
-        console.warn('Error rendering PDF page:', err);
-        setRendering(false);
-      }
-    },
-    [pdfDoc, scale, onPageChange]
-  );
-
+  // Measure scroll viewport width cleanly for responsive mobile scaling
   useEffect(() => {
-    if (pdfDoc && !inAppFrameMode) {
-      void renderPage(currentPage);
+    const area = scrollAreaRef.current;
+    if (!area) return;
+    const measure = () => {
+      setContainerWidth(area.clientWidth);
+    };
+    measure();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(measure);
+      ro.observe(area);
+      return () => ro.disconnect();
     }
-  }, [pdfDoc, currentPage, scale, inAppFrameMode, renderPage]);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [loading, inAppFrameMode]);
+
+  const registerPageNode = useCallback((pageNum: number, node: HTMLDivElement | null) => {
+    if (node) {
+      pageNodesRef.current.set(pageNum, node);
+    } else {
+      pageNodesRef.current.delete(pageNum);
+    }
+  }, []);
+
+  const scrollToPage = useCallback((targetPage: number, smooth = true) => {
+    const clamped = Math.max(1, Math.min(numPages, targetPage));
+    setCurrentPage(clamped);
+    onPageChange?.(clamped, numPages);
+    const cachedParas = pageParagraphsMapRef.current.get(clamped);
+    if (cachedParas) setPageTextParagraphs(cachedParas);
+
+    const area = scrollAreaRef.current;
+    const targetNode = pageNodesRef.current.get(clamped);
+    if (area && targetNode) {
+      isProgrammaticScrollRef.current = true;
+      if (programmaticScrollTimerRef.current) {
+        clearTimeout(programmaticScrollTimerRef.current);
+      }
+      const areaTop = area.getBoundingClientRect().top;
+      const nodeTop = targetNode.getBoundingClientRect().top;
+      const offsetTop = area.scrollTop + (nodeTop - areaTop) - 12;
+      area.scrollTo({
+        top: Math.max(0, offsetTop),
+        behavior: smooth ? 'smooth' : 'auto',
+      });
+      programmaticScrollTimerRef.current = setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+      }, smooth ? 550 : 120);
+    }
+  }, [numPages, onPageChange]);
+
+  // Jump cleanly to saved initial page once document finishes loading
+  useEffect(() => {
+    if (!loading && pdfDoc && !inAppFrameMode && !initialScrollDoneRef.current) {
+      initialScrollDoneRef.current = true;
+      if (initialPage > 1) {
+        setTimeout(() => {
+          scrollToPage(initialPage, false);
+        }, 80);
+      } else {
+        onPageChange?.(1, pdfDoc.numPages);
+      }
+    }
+  }, [loading, pdfDoc, inAppFrameMode, initialPage, scrollToPage, onPageChange]);
+
+  // Continuous page-to-page scroll detection
+  const handleContainerScroll = useCallback(() => {
+    if (isProgrammaticScrollRef.current) return;
+    if (scrollRafRef.current !== null) return;
+
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const area = scrollAreaRef.current;
+      if (!area) return;
+
+      const areaRect = area.getBoundingClientRect();
+      const anchorY = areaRect.top + areaRect.height * 0.32;
+
+      let closestPage = currentPage;
+      let bestDist = Number.POSITIVE_INFINITY;
+
+      pageNodesRef.current.forEach((node, pageNum) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top <= anchorY && rect.bottom >= anchorY) {
+          closestPage = pageNum;
+          bestDist = 0;
+        } else {
+          const dist = Math.min(Math.abs(rect.top - anchorY), Math.abs(rect.bottom - anchorY));
+          if (dist < bestDist) {
+            bestDist = dist;
+            closestPage = pageNum;
+          }
+        }
+      });
+
+      if (closestPage !== currentPage) {
+        setCurrentPage(closestPage);
+        onPageChange?.(closestPage, numPages);
+        const paras = pageParagraphsMapRef.current.get(closestPage);
+        if (paras) setPageTextParagraphs(paras);
+      }
+    });
+  }, [currentPage, numPages, onPageChange]);
+
+  // Callback invoked whenever any visible PdfPageCard extracts its text paragraphs
+  const handlePageParagraphsReady = useCallback((pageNum: number, paras: string[]) => {
+    pageParagraphsMapRef.current.set(pageNum, paras);
+    if (pageNum === currentPage) {
+      setPageTextParagraphs(paras);
+    }
+
+    if (pendingReadTargetRef.current && pendingReadTargetRef.current.page === pageNum) {
+      const req = pendingReadTargetRef.current;
+      pendingReadTargetRef.current = null;
+
+      if (paras.length === 0) {
+        if (pdfDoc && pageNum < pdfDoc.numPages && continuousReadingRef.current) {
+          pendingReadTargetRef.current = { page: pageNum + 1, snippet: '__PAGE_TOP__' };
+          setTimeout(() => {
+            scrollToPage(pageNum + 1);
+          }, 400);
+        }
+      } else {
+        let parasToSpeak = paras;
+        if (req.snippet && req.snippet !== '__PAGE_TOP__') {
+          const startIdx = findStartingParagraphIndex(paras, req.snippet);
+          parasToSpeak = paras.slice(startIdx);
+        }
+
+        if (parasToSpeak.length > 0) {
+          setIsReadingCurrentPage(true);
+          setContinuousReading(true);
+
+          const currentChList = chaptersRef.current;
+          const activeCh = currentChList.find((c, idx) => {
+            const nextC = currentChList[idx + 1];
+            if (!nextC) return pageNum >= c.pageNumber;
+            return pageNum >= c.pageNumber && pageNum < nextC.pageNumber;
+          });
+
+          void ttsRef.current.speakParagraphs({
+            title: activeCh ? `${bookRef.current.title} — ${activeCh.title}` : `${bookRef.current.title} (Page ${pageNum})`,
+            subtitle: bookRef.current.author || 'Christian Classics',
+            sourceKind: 'book',
+            sourceId: bookRef.current.id,
+            chapterIndex: activeCh?.pageNumber || pageNum,
+            paragraphs: parasToSpeak,
+          });
+        }
+      }
+    }
+  }, [currentPage, pdfDoc, scrollToPage]);
 
   // Handle continuous reading auto-page-turn across pages & chapters
   useEffect(() => {
@@ -576,25 +590,22 @@ export function OriginalPdfViewer({
 
     if (prevState === 'speaking' && tts.state === 'idle' && continuousReading) {
       if (currentPage < numPages) {
-        // Find if this was the last page of the current chapter
         const nextCh = chapters.find((c) => c.pageNumber > currentPage);
         const isEndOfChapter = nextCh && currentPage >= nextCh.pageNumber - 1;
 
         let targetPage = currentPage + 1;
-        // If at the end of a chapter and autoAdvanceChapter is enabled, jump directly to the next chapter!
         if (isEndOfChapter && nextCh && autoAdvanceChapter) {
           targetPage = nextCh.pageNumber;
         }
 
-        // Set the pending read target for the NEW page before triggering page turn
         pendingReadTargetRef.current = { page: targetPage, snippet: '__PAGE_TOP__' };
-        setCurrentPage(targetPage);
+        scrollToPage(targetPage);
       } else {
         setContinuousReading(false);
         setIsReadingCurrentPage(false);
       }
     }
-  }, [tts.state, continuousReading, currentPage, numPages, chapters, autoAdvanceChapter]);
+  }, [tts.state, continuousReading, currentPage, numPages, chapters, autoAdvanceChapter, scrollToPage]);
 
   // Handle auto-advance countdown when reaching the last page of a chapter in visual reading
   useEffect(() => {
@@ -605,7 +616,7 @@ export function OriginalPdfViewer({
           if (prev === null) return null;
           if (prev <= 1) {
             clearInterval(timer);
-            setCurrentPage(nextChapter.pageNumber);
+            scrollToPage(nextChapter.pageNumber);
             return null;
           }
           return prev - 1;
@@ -615,10 +626,10 @@ export function OriginalPdfViewer({
     } else {
       setAutoAdvanceCountdown(null);
     }
-  }, [isLastPageOfChapter, nextChapter, autoAdvanceChapter, isSpeaking, inAppFrameMode]);
+  }, [isLastPageOfChapter, nextChapter, autoAdvanceChapter, isSpeaking, inAppFrameMode, scrollToPage]);
 
-  // Handle user selecting text across the TextLayer
-  const handleTextSelection = () => {
+  // Handle user selecting text across any visible page TextLayer
+  const handleTextSelection = (pageNum: number, pageEl: HTMLDivElement) => {
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed) {
       return;
@@ -630,14 +641,10 @@ export function OriginalPdfViewer({
     }
 
     const range = selection.getRangeAt(0);
-    const container = pageContainerRef.current;
-    if (!container) return;
-
-    const containerRect = container.getBoundingClientRect();
+    const containerRect = pageEl.getBoundingClientRect();
     const rawRects = Array.from(range.getClientRects());
     if (rawRects.length === 0) return;
 
-    // Convert raw client rects to normalized 0..1 coordinates relative to page container
     const normalizedRects = rawRects
       .filter((r) => r.width > 2 && r.height > 2)
       .map((r) => ({
@@ -655,6 +662,7 @@ export function OriginalPdfViewer({
     const leftPos = Math.max(140, Math.min(centerLeft, containerRect.width - 140));
 
     setSelectionData({
+      pageNumber: pageNum,
       text,
       rects: normalizedRects,
       position: { top: topPos, left: leftPos },
@@ -697,8 +705,7 @@ export function OriginalPdfViewer({
   const handlePrevPage = () => {
     if (currentPage > 1) {
       pendingReadTargetRef.current = null;
-      const prev = currentPage - 1;
-      setCurrentPage(prev);
+      scrollToPage(currentPage - 1);
       if (isSpeaking) {
         tts.stop();
         setIsReadingCurrentPage(false);
@@ -710,8 +717,7 @@ export function OriginalPdfViewer({
   const handleNextPage = () => {
     if (currentPage < numPages) {
       pendingReadTargetRef.current = null;
-      const next = currentPage + 1;
-      setCurrentPage(next);
+      scrollToPage(currentPage + 1);
       if (isSpeaking) {
         tts.stop();
         setIsReadingCurrentPage(false);
@@ -730,7 +736,7 @@ export function OriginalPdfViewer({
     } else {
       pendingReadTargetRef.current = null;
     }
-    setCurrentPage(nextChapter.pageNumber);
+    scrollToPage(nextChapter.pageNumber);
   };
 
   const handlePrevChapter = (startVoice = false) => {
@@ -743,14 +749,14 @@ export function OriginalPdfViewer({
     } else {
       pendingReadTargetRef.current = null;
     }
-    setCurrentPage(prevChapter.pageNumber);
+    scrollToPage(prevChapter.pageNumber);
   };
 
   const handlePageSelect = (pageStr: string) => {
     const p = parseInt(pageStr, 10);
     if (!isNaN(p) && p >= 1 && p <= numPages) {
       pendingReadTargetRef.current = null;
-      setCurrentPage(p);
+      scrollToPage(p);
       if (isSpeaking) {
         tts.stop();
         setIsReadingCurrentPage(false);
@@ -779,6 +785,7 @@ export function OriginalPdfViewer({
   // Apply a highlight color to current selection
   const handleApplyHighlight = async (color: HighlightColor) => {
     if (!selectionData || !book) return;
+    const targetPage = selectionData.pageNumber || currentPage;
 
     const newHighlight: Highlight = {
       id: `hl-pdf-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -786,13 +793,13 @@ export function OriginalPdfViewer({
         type: 'pdf',
         bookId: book.id,
         bookTitle: book.title,
-        pageNumber: currentPage,
+        pageNumber: targetPage,
         quote: selectionData.text,
         rects: selectionData.rects,
       },
       color,
       bookId: book.id,
-      pageNumber: currentPage,
+      pageNumber: targetPage,
       selectedText: selectionData.text,
       rects: selectionData.rects,
       updatedAt: Date.now(),
@@ -832,31 +839,29 @@ export function OriginalPdfViewer({
   const handleStartReadingFromText = async (targetText: string, targetPage?: number) => {
     primeSpeechAndAudio();
     const page = targetPage || currentPage;
+    const targetParas = pageParagraphsMapRef.current.get(page) || (page === currentPage ? pageTextParagraphs : []);
 
-    if (page !== currentPage) {
-      // Navigate to the target page first; renderPage will trigger speech once paragraphs are loaded
+    if (page !== currentPage || targetParas.length === 0) {
       tts.stop();
       pendingReadTargetRef.current = { page, snippet: targetText };
       setContinuousReading(true);
-      setCurrentPage(page);
+      scrollToPage(page);
       return;
     }
 
-    if (pageTextParagraphs.length === 0) return;
-
-    const startIdx = findStartingParagraphIndex(pageTextParagraphs, targetText);
-    const remaining = pageTextParagraphs.slice(startIdx);
+    const startIdx = findStartingParagraphIndex(targetParas, targetText);
+    const remaining = targetParas.slice(startIdx);
 
     setIsReadingCurrentPage(true);
     setContinuousReading(true);
 
     await tts.speakParagraphs({
-      title: `${book.title} (Page ${currentPage})`,
+      title: `${book.title} (Page ${page})`,
       subtitle: book.author || 'Christian Classics',
       sourceKind: 'book',
       sourceId: book.id,
-      chapterIndex: currentPage,
-      paragraphs: remaining.length > 0 ? remaining : pageTextParagraphs,
+      chapterIndex: page,
+      paragraphs: remaining.length > 0 ? remaining : targetParas,
     });
   };
 
@@ -866,16 +871,15 @@ export function OriginalPdfViewer({
   const handleStartReadingChapter = async (chapter: PdfChapter) => {
     primeSpeechAndAudio();
     setIsChaptersDrawerOpen(false);
+    const chParas = pageParagraphsMapRef.current.get(chapter.pageNumber) || [];
 
-    if (chapter.pageNumber !== currentPage) {
+    if (chapter.pageNumber !== currentPage || chParas.length === 0) {
       tts.stop();
       pendingReadTargetRef.current = { page: chapter.pageNumber, snippet: '__PAGE_TOP__' };
       setContinuousReading(true);
-      setCurrentPage(chapter.pageNumber);
+      scrollToPage(chapter.pageNumber);
       return;
     }
-
-    if (pageTextParagraphs.length === 0) return;
 
     setIsReadingCurrentPage(true);
     setContinuousReading(true);
@@ -886,23 +890,23 @@ export function OriginalPdfViewer({
       sourceKind: 'book',
       sourceId: book.id,
       chapterIndex: chapter.pageNumber,
-      paragraphs: pageTextParagraphs,
+      paragraphs: chParas,
     });
   };
 
   // Read single isolated quote snippet
-  const handleReadSingleQuote = async (textToSpeak: string) => {
+  const handleReadSingleQuote = async (textToSpeak: string, pageNum = currentPage) => {
     if (!textToSpeak) return;
     primeSpeechAndAudio();
     setSelectionData(null);
     window.getSelection()?.removeAllRanges();
 
     await tts.speakParagraphs({
-      title: `${book.title} (Page ${currentPage})`,
+      title: `${book.title} (Page ${pageNum})`,
       subtitle: 'Selected Passage',
       sourceKind: 'book',
       sourceId: book.id,
-      chapterIndex: currentPage,
+      chapterIndex: pageNum,
       paragraphs: [textToSpeak],
     });
   };
@@ -1305,276 +1309,126 @@ export function OriginalPdfViewer({
         </div>
       </div>
 
-      {/* PDF Reading Area */}
-      <div className="relative flex-1 min-h-[550px] sm:min-h-[750px] flex items-center justify-center p-3 sm:p-4 bg-[var(--bg-secondary)]/60 overflow-auto select-text">
-        {loading && (
-          <div className="flex flex-col items-center gap-3 text-center py-24">
-            <Loader2 className="w-10 h-10 animate-spin text-[var(--accent-gold)]" />
-            <p className="text-sm font-semibold text-[var(--text-secondary)]">
-              Opening authentic PDF edition...
-            </p>
-          </div>
-        )}
-
-        {error && !inAppFrameMode && (
-          <div className="flex flex-col items-center gap-3 text-center py-16 px-6 max-w-md bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-subtle)] shadow-xl">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-1">
-              <BookOpen className="w-6 h-6" />
+      {/* PDF Reading Area (Continuous Vertical Multi-Page Scroll) */}
+      <div className={`relative flex-1 flex flex-col overflow-hidden ${isFullscreen ? 'h-full' : 'h-[74vh] sm:h-[78vh] min-h-[520px]'}`}>
+        <div
+          ref={scrollAreaRef}
+          onScroll={handleContainerScroll}
+          className="flex-1 overflow-y-auto overflow-x-auto p-3 sm:p-5 bg-[var(--bg-secondary)]/60 select-text"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
+          {loading && (
+            <div className="flex flex-col items-center justify-center gap-3 text-center py-24">
+              <Loader2 className="w-10 h-10 animate-spin text-[var(--accent-gold)]" />
+              <p className="text-sm font-semibold text-[var(--text-secondary)]">
+                Opening authentic PDF edition...
+              </p>
             </div>
-            <p className="text-sm text-[var(--text-primary)] font-semibold">
-              {error}
-            </p>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              You can retry loading this book, or return to browse the verified library catalog.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-2.5 mt-3">
-              <button
-                onClick={() => setRetryNonce((n) => n + 1)}
-                className="px-4 py-2 rounded-xl btn-sanctuary-gold text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"
-              >
-                <RotateCw className="w-3.5 h-3.5" />
-                <span>Retry</span>
-              </button>
-              {inAppFrameUrl && (
+          )}
+
+          {error && !inAppFrameMode && (
+            <div className="mx-auto my-8 flex flex-col items-center gap-3 text-center py-16 px-6 max-w-md bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-subtle)] shadow-xl">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-1">
+                <BookOpen className="w-6 h-6" />
+              </div>
+              <p className="text-sm text-[var(--text-primary)] font-semibold">
+                {error}
+              </p>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                You can retry loading this book, or return to browse the verified library catalog.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 mt-3">
                 <button
-                  onClick={() => {
-                    setError(null);
-                    setInAppFrameMode(true);
-                  }}
-                  className="px-4 py-2 rounded-xl btn-sanctuary-secondary text-[var(--text-primary)] text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"
+                  onClick={() => setRetryNonce((n) => n + 1)}
+                  className="px-4 py-2 rounded-xl btn-sanctuary-gold text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>View Inside App</span>
+                  <RotateCw className="w-3.5 h-3.5" />
+                  <span>Retry</span>
                 </button>
-              )}
-              <Link
-                href="/library"
-                className="px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-primary)] text-xs font-bold inline-flex items-center gap-1.5 text-[var(--text-primary)] transition-colors"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-                <span>Return to Library</span>
-              </Link>
+                {inAppFrameUrl && (
+                  <button
+                    onClick={() => {
+                      setError(null);
+                      setInAppFrameMode(true);
+                    }}
+                    className="px-4 py-2 rounded-xl btn-sanctuary-secondary text-[var(--text-primary)] text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>View Inside App</span>
+                  </button>
+                )}
+                <Link
+                  href="/library"
+                  className="px-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-primary)] text-xs font-bold inline-flex items-center gap-1.5 text-[var(--text-primary)] transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                  <span>Return to Library</span>
+                </Link>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* IN-APP FRAME VIEWER: 100% inside app, never external */}
-        {inAppFrameMode && inAppFrameUrl && (
-          <div className="w-full h-full min-h-[600px] sm:min-h-[750px] flex flex-col rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-2xl">
-            <iframe
-              src={inAppFrameUrl}
-              className="w-full flex-1 min-h-[600px] sm:min-h-[750px] border-none"
-              title={book.title}
-            />
-          </div>
-        )}
+          {/* IN-APP FRAME VIEWER: 100% inside app, never external */}
+          {inAppFrameMode && inAppFrameUrl && (
+            <div className="w-full h-full min-h-[600px] sm:min-h-[750px] flex flex-col rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shadow-2xl">
+              <iframe
+                src={inAppFrameUrl}
+                className="w-full flex-1 min-h-[600px] sm:min-h-[750px] border-none"
+                title={book.title}
+              />
+            </div>
+          )}
 
-        {/* The Page Container: Houses Canvas + Highlight Overlays + TextLayer */}
-        {!loading && !error && !inAppFrameMode && (
-          <div
-            ref={pageContainerRef}
-            className="relative mx-auto shadow-2xl rounded-lg bg-white overflow-hidden transition-opacity duration-200"
-            style={{
-              width: `${pageSize.width}px`,
-              height: `${pageSize.height}px`,
-            }}
-            onMouseUp={handleTextSelection}
-            onTouchEnd={handleTextSelection}
-          >
-            {/* 1. Canvas Layer */}
-            <canvas
-              ref={canvasRef}
-              className={`block absolute inset-0 ${rendering ? 'opacity-70' : 'opacity-100'}`}
-            />
-
-            {/* 2. Highlight Overlay Layer */}
-            <div className="absolute inset-0 pointer-events-none z-[1]">
-              {currentPageHighlights.map((hl) => {
-                const conf = COLOR_MAP.get(hl.color) || HIGHLIGHT_COLOR_CONFIG[0];
-                const rectList = hl.rects || (hl.anchor.type === 'pdf' ? hl.anchor.rects : []);
-                if (!rectList || rectList.length === 0) return null;
+          {/* Continuous Virtualized Multi-Page Stack */}
+          {!loading && !error && !inAppFrameMode && pdfDoc && (
+            <div className="flex flex-col items-center gap-5 pb-16">
+              {Array.from({ length: numPages }, (_, idx) => idx + 1).map((pageNum) => {
+                const pageHighlights = bookHighlights.filter((h) => {
+                  const hPage =
+                    h.pageNumber || (h.anchor.type === 'pdf' ? h.anchor.pageNumber : 0);
+                  return hPage === pageNum;
+                });
+                const isPriorityPage =
+                  Math.abs(pageNum - currentPage) <= 1 ||
+                  pendingReadTargetRef.current?.page === pageNum;
 
                 return (
-                  <React.Fragment key={hl.id}>
-                    {rectList.map((rect, idx) => (
-                      <div
-                        key={`${hl.id}-${idx}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedHighlight(hl);
-                        }}
-                        className={`absolute pointer-events-auto cursor-pointer rounded-xs transition-all ${conf.overlayClass} ${conf.borderClass}`}
-                        style={{
-                          left: `${rect.x * 100}%`,
-                          top: `${rect.y * 100}%`,
-                          width: `${rect.width * 100}%`,
-                          height: `${rect.height * 100}%`,
-                        }}
-                        title={`"${hl.selectedText || (hl.anchor.type === 'pdf' ? hl.anchor.quote : '')}" (Tap to read from here or manage)`}
-                      />
-                    ))}
-                  </React.Fragment>
+                  <PdfPageCard
+                    key={`${book.id}-p-${pageNum}`}
+                    pdfDoc={pdfDoc}
+                    pageNum={pageNum}
+                    scale={scale}
+                    containerWidth={containerWidth}
+                    defaultSize={pageSize}
+                    scrollRootRef={scrollAreaRef}
+                    isPriorityPage={isPriorityPage}
+                    highlights={pageHighlights}
+                    colorConfig={HIGHLIGHT_COLOR_CONFIG}
+                    colorMap={COLOR_MAP}
+                    selectionData={selectionData}
+                    selectedHighlight={selectedHighlight}
+                    registerPageNode={registerPageNode}
+                    onDefaultSizeMeasured={pageNum === 1 ? setPageSize : undefined}
+                    onPageParagraphsReady={handlePageParagraphsReady}
+                    onTextSelection={handleTextSelection}
+                    onSelectHighlight={setSelectedHighlight}
+                    onApplyHighlight={handleApplyHighlight}
+                    onStartReadingFromText={(txt, p) => void handleStartReadingFromText(txt, p)}
+                    onReadSingleQuote={(txt, p) => void handleReadSingleQuote(txt, p)}
+                    onCopySelectedText={() => void handleCopySelectedText()}
+                    onDismissSelection={() => setSelectionData(null)}
+                    onChangeHighlightColor={(hl, c) => void handleChangeHighlightColor(hl, c)}
+                    onDeleteHighlight={(id) => void handleDeleteHighlight(id)}
+                  />
                 );
               })}
             </div>
-
-            {/* 3. TextLayer for native selectable text */}
-            <div
-              ref={textLayerRef}
-              className="textLayer absolute inset-0 z-[2]"
-            />
-
-            {/* 4. Floating Selection Highlight & "Read From Here" Toolbar */}
-            {selectionData && (
-              <div
-                className="selection-toolbar absolute z-30 -translate-x-1/2 flex items-center gap-1.5 p-1.5 rounded-2xl bg-neutral-900/95 text-white shadow-2xl border border-neutral-700/80 backdrop-blur-md animate-in fade-in zoom-in-95 duration-150"
-                style={{
-                  top: `${selectionData.position.top}px`,
-                  left: `${selectionData.position.left}px`,
-                }}
-              >
-                {/* 5 Color Highlight Buttons */}
-                <div className="flex items-center gap-1 pe-1.5 border-e border-neutral-700">
-                  {HIGHLIGHT_COLOR_CONFIG.map((c) => (
-                    <button
-                      key={c.id}
-                      onClick={() => handleApplyHighlight(c.id)}
-                      className={`w-6 h-6 rounded-full ${c.dotBg} hover:scale-115 active:scale-95 transition-transform flex items-center justify-center shadow-sm`}
-                      title={`Highlight with ${c.label} (${c.meaning})`}
-                    />
-                  ))}
-                </div>
-
-                {/* PRIMARY ACTION: Read from here continuously */}
-                <button
-                  onClick={() => {
-                    const text = selectionData.text;
-                    setSelectionData(null);
-                    window.getSelection()?.removeAllRanges();
-                    void handleStartReadingFromText(text, currentPage);
-                  }}
-                  className="px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/40 text-xs font-bold flex items-center gap-1 text-amber-400 transition-colors"
-                  title="Start continuous voice reading from this sentence forward"
-                >
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Read from here</span>
-                </button>
-
-                {/* Listen single quote only */}
-                <button
-                  onClick={() => handleReadSingleQuote(selectionData.text)}
-                  className="p-1 rounded-lg hover:bg-neutral-800 text-neutral-300 hover:text-white transition-colors"
-                  title="Listen to selected quote snippet only"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                </button>
-
-                {/* Copy Passage */}
-                <button
-                  onClick={handleCopySelectedText}
-                  className="p-1 rounded-lg hover:bg-neutral-800 text-neutral-300 hover:text-white transition-colors"
-                  title="Copy text"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-
-                {/* Dismiss */}
-                <button
-                  onClick={() => setSelectionData(null)}
-                  className="p-1 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors"
-                  title="Dismiss"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
-
-            {/* 5. Clicked Highlight Popover Card with "Read From Here" */}
-            {selectedHighlight && (
-              <div
-                className="highlight-card absolute z-30 top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-md p-4 rounded-2xl bg-[var(--bg-elevated)]/98 border border-[var(--border-elevated)] shadow-2xl backdrop-blur-md space-y-3 animate-in fade-in slide-in-from-top-2"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`w-3 h-3 rounded-full ${
-                        COLOR_MAP.get(selectedHighlight.color)?.dotBg || 'bg-amber-400'
-                      }`}
-                    />
-                    <span className="text-xs font-bold text-[var(--text-secondary)]">
-                      {COLOR_MAP.get(selectedHighlight.color)?.meaning || 'Highlight'} · Page{' '}
-                      {selectedHighlight.pageNumber || currentPage}
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() => setSelectedHighlight(null)}
-                    className="p-1 rounded-lg hover:bg-[var(--bg-secondary)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <p className="text-xs sm:text-sm text-[var(--text-primary)] font-serif italic line-clamp-3 bg-[var(--bg-secondary)]/50 p-2.5 rounded-xl border border-[var(--border-subtle)]">
-                  &ldquo;
-                  {selectedHighlight.selectedText ||
-                    (selectedHighlight.anchor.type === 'pdf'
-                      ? selectedHighlight.anchor.quote
-                      : '')}
-                  &rdquo;
-                </p>
-
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]">
-                  {/* Read from here button */}
-                  <button
-                    onClick={() => {
-                      const q =
-                        selectedHighlight.selectedText ||
-                        (selectedHighlight.anchor.type === 'pdf'
-                          ? selectedHighlight.anchor.quote
-                          : '');
-                      setSelectedHighlight(null);
-                      void handleStartReadingFromText(q, selectedHighlight.pageNumber || currentPage);
-                    }}
-                    className="px-3 py-1.5 rounded-xl btn-sanctuary-gold text-white text-xs font-bold flex items-center gap-1.5 shadow-sm"
-                    title="Read from this highlighted sentence forward"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Read from Here</span>
-                  </button>
-
-                  <div className="flex items-center gap-1.5">
-                    {/* Change Color */}
-                    {HIGHLIGHT_COLOR_CONFIG.map((c) => (
-                      <button
-                        key={c.id}
-                        onClick={() => handleChangeHighlightColor(selectedHighlight, c.id)}
-                        className={`w-5 h-5 rounded-full ${c.dotBg} ${
-                          selectedHighlight.color === c.id ? 'ring-2 ring-white scale-110' : 'opacity-60'
-                        } hover:opacity-100 transition-all`}
-                        title={c.label}
-                      />
-                    ))}
-
-                    {/* Delete Highlight */}
-                    <button
-                      onClick={() => handleDeleteHighlight(selectedHighlight.id)}
-                      className="p-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 text-xs font-semibold flex items-center gap-1 ml-1"
-                      title="Remove highlight"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+          )}
+        </div>
 
         {/* End of Chapter Completion Card (Auto-Transition Banner) */}
         {!loading && !error && !inAppFrameMode && isLastPageOfChapter && nextChapter && (
-          <div className="absolute bottom-16 left-1/2 -translate-x-1/2 w-[94%] max-w-lg z-30 p-4 rounded-2xl bg-[var(--bg-elevated)]/98 border border-[var(--border-elevated)] shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-3">
+          <div className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[94%] max-w-lg z-30 p-4 rounded-2xl bg-[var(--bg-elevated)]/98 border border-[var(--border-elevated)] shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -1617,9 +1471,9 @@ export function OriginalPdfViewer({
           </div>
         )}
 
-        {/* Small floating page & chapter indicator at bottom */}
+        {/* Pinned Floating Page & Chapter Indicator */}
         {!loading && !error && !inAppFrameMode && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-white text-[11px] font-semibold pointer-events-none shadow-lg flex items-center gap-2">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-white text-[11px] font-semibold pointer-events-none shadow-lg flex items-center gap-2 z-20">
             {isSpeaking && isReadingCurrentPage ? (
               <span className="flex items-center gap-1.5 text-amber-300">
                 <Volume2 className="w-3.5 h-3.5" />
@@ -1724,9 +1578,9 @@ export function OriginalPdfViewer({
                     >
                       <div
                         onClick={() => {
-                          setCurrentPage(ch.pageNumber);
                           setIsChaptersDrawerOpen(false);
                           if (inAppFrameMode) setInAppFrameMode(false);
+                          scrollToPage(ch.pageNumber);
                         }}
                         className="flex-1 cursor-pointer space-y-1"
                       >
@@ -1897,9 +1751,9 @@ export function OriginalPdfViewer({
 
                       <p
                         onClick={() => {
-                          setCurrentPage(pageNum);
                           setIsHighlightsDrawerOpen(false);
                           if (inAppFrameMode) setInAppFrameMode(false);
+                          scrollToPage(pageNum);
                         }}
                         className="font-serif text-xs sm:text-sm text-[var(--text-primary)] cursor-pointer hover:text-[var(--accent-gold)] transition-colors leading-relaxed line-clamp-4"
                       >
@@ -1909,9 +1763,9 @@ export function OriginalPdfViewer({
                       <div className="flex items-center justify-between pt-1 text-[11px] text-[var(--text-muted)]">
                         <button
                           onClick={() => {
-                            setCurrentPage(pageNum);
                             setIsHighlightsDrawerOpen(false);
                             if (inAppFrameMode) setInAppFrameMode(false);
+                            scrollToPage(pageNum);
                           }}
                           className="text-[var(--accent-primary)] font-bold hover:underline"
                         >

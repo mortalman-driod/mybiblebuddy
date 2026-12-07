@@ -40,6 +40,17 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 
+class BackgroundPlayWebView(context: android.content.Context) : WebView(context) {
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        if (visibility != View.GONE || !BackgroundMediaService.isBackgroundPlayActive) {
+            super.onWindowVisibilityChanged(visibility)
+        } else {
+            // Brave Browser method: keep Blink/YouTube media pipeline active while screen locks or app backgrounds
+            super.onWindowVisibilityChanged(View.VISIBLE)
+        }
+    }
+}
+
 class MainActivity : AppCompatActivity() {
 
     companion object {
@@ -119,7 +130,7 @@ class MainActivity : AppCompatActivity() {
             setBackgroundColor(bgColor)
         }
 
-        webView = WebView(this).apply {
+        webView = BackgroundPlayWebView(this).apply {
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
@@ -226,6 +237,13 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.action == BackgroundMediaService.ACTION_BRIDGE_COMMAND) {
+            val cmd = intent.getStringExtra(BackgroundMediaService.EXTRA_COMMAND) ?: ""
+            if (cmd.isNotBlank()) {
+                runJs("window.__mbbDispatchMediaCommand && window.__mbbDispatchMediaCommand(${org.json.JSONObject.quote(cmd)});")
+            }
+            return
+        }
         val targetRoute = intent.getStringExtra(AlarmScheduler.EXTRA_ALARM_ROUTE)
         if (!targetRoute.isNullOrBlank() && targetRoute.startsWith("/")) {
             webView.loadUrl("$BASE_URL$targetRoute")
@@ -692,6 +710,98 @@ class MainActivity : AppCompatActivity() {
               document.addEventListener('visibilitychange', function() {
                 if (document.visibilityState === 'hidden') syncDbAlarmsToNative();
               });
+
+              // 5. Brave Browser Background Play Bridge (keeps YouTube + Bible/Book Audio active when screen locks)
+              window.__mbbBackgroundActive = false;
+              var lastBgKey = '';
+
+              // Override visibility getters & block hidden events when background playback is active
+              try {
+                var hiddenDesc = Object.getOwnPropertyDescriptor(Document.prototype, 'hidden') ||
+                  Object.getOwnPropertyDescriptor(document, 'hidden');
+                var visDesc = Object.getOwnPropertyDescriptor(Document.prototype, 'visibilityState') ||
+                  Object.getOwnPropertyDescriptor(document, 'visibilityState');
+
+                Object.defineProperty(document, 'hidden', {
+                  configurable: true,
+                  get: function() {
+                    if (window.__mbbBackgroundActive) return false;
+                    return hiddenDesc && hiddenDesc.get ? hiddenDesc.get.call(document) : false;
+                  }
+                });
+                Object.defineProperty(document, 'visibilityState', {
+                  configurable: true,
+                  get: function() {
+                    if (window.__mbbBackgroundActive) return 'visible';
+                    return visDesc && visDesc.get ? visDesc.get.call(document) : 'visible';
+                  }
+                });
+                document.addEventListener('visibilitychange', function(ev) {
+                  if (window.__mbbBackgroundActive) {
+                    ev.stopImmediatePropagation();
+                  }
+                }, true);
+                window.addEventListener('pagehide', function(ev) {
+                  if (window.__mbbBackgroundActive) {
+                    ev.stopImmediatePropagation();
+                  }
+                }, true);
+              } catch (e) {}
+
+              function notifyBackgroundMediaState(active, title, artist) {
+                window.__mbbBackgroundActive = Boolean(active);
+                var key = (active ? '1' : '0') + '|' + (title || '') + '|' + (artist || '');
+                if (key !== lastBgKey) {
+                  lastBgKey = key;
+                  native.setBackgroundMediaState(Boolean(active), String(title || 'My Bible Buddy'), String(artist || 'Sanctuary & Study'));
+                }
+              }
+
+              window.__mbbSetBackgroundMedia = notifyBackgroundMediaState;
+
+              // Auto-sync navigator.mediaSession state so Bible TTS, Books & YouTube stay alive even without app-specific calls
+              setInterval(function() {
+                try {
+                  var ms = navigator.mediaSession;
+                  var isPlayingMs = ms && ms.playbackState === 'playing';
+                  var hasAudioPlaying = false;
+                  var audios = document.querySelectorAll('audio, video');
+                  for (var i = 0; i < audios.length; i++) {
+                    if (!audios[i].paused && !audios[i].ended) {
+                      hasAudioPlaying = true;
+                      break;
+                    }
+                  }
+                  var active = Boolean(isPlayingMs || hasAudioPlaying || native.isTtsSpeaking());
+                  if (active) {
+                    var title = (ms && ms.metadata && ms.metadata.title) ? ms.metadata.title : 'My Bible Buddy Audio';
+                    var artist = (ms && ms.metadata && ms.metadata.artist) ? ms.metadata.artist : 'Playing in background';
+                    notifyBackgroundMediaState(true, title, artist);
+                  } else if (window.__mbbBackgroundActive) {
+                    notifyBackgroundMediaState(false, '', '');
+                  }
+                } catch (e) {}
+              }, 2000);
+
+              window.__mbbDispatchMediaCommand = function(cmd) {
+                if (typeof window.__mbbAppMediaCommand === 'function') {
+                  try { window.__mbbAppMediaCommand(cmd); } catch (e) {}
+                }
+                var yt = document.getElementById('sanctuary-youtube-player');
+                if (yt && yt.contentWindow) {
+                  try {
+                    var fn = cmd === 'pause' ? 'pauseVideo' : (cmd === 'play' ? 'playVideo' : (cmd === 'stop' ? 'stopVideo' : ''));
+                    if (fn) {
+                      yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*');
+                    }
+                  } catch (e) {}
+                }
+                if (cmd === 'stop') {
+                  native.stopAudio();
+                  native.stopTts();
+                  notifyBackgroundMediaState(false, '', '');
+                }
+              };
             })();
         """.trimIndent()
         runJs(js)
@@ -785,6 +895,11 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun getTtsVoicesJson(): String = nativeMediaBridge.getTtsVoicesJson()
+
+        @JavascriptInterface
+        fun setBackgroundMediaState(isPlaying: Boolean, title: String, artist: String) {
+            BackgroundMediaService.updateState(this@MainActivity, isPlaying, title, artist)
+        }
     }
 
     private fun checkAndPromptExactAlarmIfNeeded() {
@@ -868,9 +983,22 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         CookieManager.getInstance().flush()
+        if (BackgroundMediaService.isBackgroundPlayActive && ::webView.isInitialized) {
+            webView.onResume()
+            webView.resumeTimers()
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (BackgroundMediaService.isBackgroundPlayActive && ::webView.isInitialized) {
+            webView.onResume()
+            webView.resumeTimers()
+        }
     }
 
     override fun onDestroy() {
+        BackgroundMediaService.updateState(this, false, "", "")
         fileUploadCallback?.onReceiveValue(null)
         fileUploadCallback = null
         nativeMediaBridge.destroy()
