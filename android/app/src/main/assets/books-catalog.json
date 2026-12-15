@@ -1,0 +1,1437 @@
+{
+  "generatedAt": "2026-10-12T11:40:22.614Z",
+  "totalFiles": 159,
+  "books": [
+    {
+      "id": "local-1",
+      "fileName": "All About Fornication - Dag Heward-Mills  (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\All About Fornication - Dag Heward-Mills  (Naijasermons.com.ng).pdf",
+      "title": "All About Fornication",
+      "author": "Dag Heward-Mills",
+      "category": "addiction",
+      "sizeBytes": 250382
+    },
+    {
+      "id": "local-2",
+      "fileName": "Deliverance from Alcohol _Oral Roberts (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\Deliverance from Alcohol _Oral Roberts (Naijasermons.com.ng).pdf",
+      "title": "Deliverance from Alcohol",
+      "author": "Oral Roberts",
+      "category": "addiction",
+      "sizeBytes": 244790
+    },
+    {
+      "id": "local-3",
+      "fileName": "How to Discipline Your flesh Kenneth Copeland (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\How to Discipline Your flesh Kenneth Copeland (Naijasermons.com.ng).pdf",
+      "title": "How to Discipline Your flesh",
+      "author": "Kenneth Copeland",
+      "category": "addiction",
+      "sizeBytes": 237080
+    },
+    {
+      "id": "local-4",
+      "fileName": "Making Good Habits, Breaking Bad Habits - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\Making Good Habits, Breaking Bad Habits - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "title": "Making Good Habits, Breaking Bad Habits",
+      "author": "Joyce Meyer",
+      "category": "addiction",
+      "sizeBytes": 844010
+    },
+    {
+      "id": "local-5",
+      "fileName": "Porn-Again Christian_ A Frank D - Mark Driscoll (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\Porn-Again Christian_ A Frank D - Mark Driscoll (Naijasermons.com.ng).pdf",
+      "title": "Porn-Again Christian A Frank D",
+      "author": "Mark Driscoll",
+      "category": "addiction",
+      "sizeBytes": 2155323
+    },
+    {
+      "id": "local-6",
+      "fileName": "Pride Versus Humility - Derek Prince (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\Pride Versus Humility - Derek Prince (Naijasermons.com.ng).pdf",
+      "title": "Pride Versus Humility",
+      "author": "Derek Prince",
+      "category": "addiction",
+      "sizeBytes": 897296
+    },
+    {
+      "id": "local-7",
+      "fileName": "Self-Centeredness_ The Source Of All Grief - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\Self-Centeredness_ The Source Of All Grief - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Self-Centeredness The Source Of All Grief",
+      "author": "Andrew Wommack",
+      "category": "addiction",
+      "sizeBytes": 621131
+    },
+    {
+      "id": "local-8",
+      "fileName": "Sex Is Not the Problem (Lust Is - Joshua Harris (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on ADDICTION\\Addiction\\Sex Is Not the Problem (Lust Is - Joshua Harris (Naijasermons.com.ng).pdf",
+      "title": "Sex Is Not the Problem (Lust Is",
+      "author": "Joshua Harris",
+      "category": "addiction",
+      "sizeBytes": 826200
+    },
+    {
+      "id": "local-9",
+      "fileName": "A%20Harmony%20of%20the%20Life%20of%20Paul (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\A%20Harmony%20of%20the%20Life%20of%20Paul (Naijasermons.com.ng).pdf",
+      "title": "A Harmony of the Life of Paul",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 133982
+    },
+    {
+      "id": "local-10",
+      "fileName": "Apostle paul (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Apostle paul (Naijasermons.com.ng).pdf",
+      "title": "Apostle paul",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 1506494
+    },
+    {
+      "id": "local-11",
+      "fileName": "Colossians (Life For Today Bibl - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Colossians (Life For Today Bibl - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Colossians (Life For Today Bibl",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 398180
+    },
+    {
+      "id": "local-12",
+      "fileName": "Commentary on Revelation (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Commentary on Revelation (Naijasermons.com.ng).pdf",
+      "title": "Commentary on Revelation",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 4041032
+    },
+    {
+      "id": "local-13",
+      "fileName": "Ephesians_ Life For Today Bible - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Ephesians_ Life For Today Bible - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Ephesians Life For Today Bible",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 357495
+    },
+    {
+      "id": "local-14",
+      "fileName": "Every Day with Jesus - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Every Day with Jesus - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Every Day with Jesus",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 1704592
+    },
+    {
+      "id": "local-15",
+      "fileName": "Explanation on Rev (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Explanation on Rev (Naijasermons.com.ng).pdf",
+      "title": "Explanation on Rev",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 343337
+    },
+    {
+      "id": "local-16",
+      "fileName": "Galatians_ Life For Today Bible - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Galatians_ Life For Today Bible - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Galatians Life For Today Bible",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 276279
+    },
+    {
+      "id": "local-17",
+      "fileName": "genesisflood (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\genesisflood (Naijasermons.com.ng).pdf",
+      "title": "genesisflood",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 1789683
+    },
+    {
+      "id": "local-18",
+      "fileName": "Jezebel_The_Untold_Story_of_the_Bible_s_Harlot_Queen (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Jezebel_The_Untold_Story_of_the_Bible_s_Harlot_Queen (Naijasermons.com.ng).pdf",
+      "title": "Jezebel The Untold Story of the Bible s Harlot Queen",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 2962255
+    },
+    {
+      "id": "local-19",
+      "fileName": "Lessons from David_ How to Be a Giant Killer - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Lessons from David_ How to Be a Giant Killer - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Lessons from David How to Be a Giant Killer",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 1296204
+    },
+    {
+      "id": "local-20",
+      "fileName": "Lessons From Elijah - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Lessons From Elijah - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Lessons From Elijah",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 937425
+    },
+    {
+      "id": "local-21",
+      "fileName": "Lessons From The Christmas Stor - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Lessons From The Christmas Stor - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Lessons From The Christmas Stor",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 93771
+    },
+    {
+      "id": "local-22",
+      "fileName": "Matthew - Life For Today Bible  - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Matthew - Life For Today Bible  - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Matthew - Life For Today Bible",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 569680
+    },
+    {
+      "id": "local-23",
+      "fileName": "Philippians (Life For Today Com - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Philippians (Life For Today Com - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Philippians (Life For Today Com",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 280812
+    },
+    {
+      "id": "local-24",
+      "fileName": "revelationcommentary (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\revelationcommentary (Naijasermons.com.ng).pdf",
+      "title": "revelationcommentary",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 4041032
+    },
+    {
+      "id": "local-25",
+      "fileName": "ROMANS (Life for Today Commenta - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\ROMANS (Life for Today Commenta - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "ROMANS (Life for Today Commenta",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 816934
+    },
+    {
+      "id": "local-26",
+      "fileName": "Ten Men of the Bible_ How God Used Imperfect Men to Change the World - Max Lucado (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Ten Men of the Bible_ How God Used Imperfect Men to Change the World - Max Lucado (Naijasermons.com.ng).pdf",
+      "title": "Ten Men of the Bible How God Used Imperfect Men to Change the World",
+      "author": "Max Lucado",
+      "category": "bible-commentary",
+      "sizeBytes": 1510596
+    },
+    {
+      "id": "local-27",
+      "fileName": "The Book Of First & Second Thesalonians - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\The Book Of First & Second Thesalonians - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "The Book Of First & Second Thesalonians",
+      "author": "Andrew Wommack",
+      "category": "bible-commentary",
+      "sizeBytes": 406531
+    },
+    {
+      "id": "local-28",
+      "fileName": "The Everyday Life Bible Commentary - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\The Everyday Life Bible Commentary - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "title": "The Everyday Life Bible Commentary",
+      "author": "Joyce Meyer",
+      "category": "bible-commentary",
+      "sizeBytes": 15613192
+    },
+    {
+      "id": "local-29",
+      "fileName": "The Gospel of Luke - Max Lucado (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\The Gospel of Luke - Max Lucado (Naijasermons.com.ng).pdf",
+      "title": "The Gospel of Luke",
+      "author": "Max Lucado",
+      "category": "bible-commentary",
+      "sizeBytes": 611148
+    },
+    {
+      "id": "local-30",
+      "fileName": "The_Esther_Anointing__Becoming_Michelle (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\The_Esther_Anointing__Becoming_Michelle (Naijasermons.com.ng).pdf",
+      "title": "The Esther Anointing Becoming Michelle",
+      "author": "Ministry Classic",
+      "category": "bible-commentary",
+      "sizeBytes": 967187
+    },
+    {
+      "id": "local-31",
+      "fileName": "Three Keys To The Book Of Acts - T.L. Osborn (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on BIBLE CHARACTERS and COMMENTARY\\BIBLE CHARACTERS and COMMENTARY\\Three Keys To The Book Of Acts - T.L. Osborn (Naijasermons.com.ng).pdf",
+      "title": "Three Keys To The Book Of Acts",
+      "author": "T.L. Osborn",
+      "category": "bible-commentary",
+      "sizeBytes": 590716
+    },
+    {
+      "id": "local-32",
+      "fileName": "Harnessing Your Emotions - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on CHARACTER, TEMPERAMENT and EMOTIONS\\CHARACTER, TEMPERAMENT and EMOTIONS\\Harnessing Your Emotions - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Harnessing Your Emotions",
+      "author": "Andrew Wommack",
+      "category": "character-emotions",
+      "sizeBytes": 805376
+    },
+    {
+      "id": "local-33",
+      "fileName": "Managing Your Emotions - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on CHARACTER, TEMPERAMENT and EMOTIONS\\CHARACTER, TEMPERAMENT and EMOTIONS\\Managing Your Emotions - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "title": "Managing Your Emotions",
+      "author": "Joyce Meyer",
+      "category": "character-emotions",
+      "sizeBytes": 1001418
+    },
+    {
+      "id": "local-34",
+      "fileName": "Me And My Big Mouth! - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on CHARACTER, TEMPERAMENT and EMOTIONS\\CHARACTER, TEMPERAMENT and EMOTIONS\\Me And My Big Mouth! - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "title": "Me And My Big Mouth!",
+      "author": "Joyce Meyer",
+      "category": "character-emotions",
+      "sizeBytes": 974645
+    },
+    {
+      "id": "local-35",
+      "fileName": "Spirit-Controlled Temperament - Tim LaHaye (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on CHARACTER, TEMPERAMENT and EMOTIONS\\CHARACTER, TEMPERAMENT and EMOTIONS\\Spirit-Controlled Temperament - Tim LaHaye (Naijasermons.com.ng).pdf",
+      "title": "Spirit-Controlled Temperament",
+      "author": "Tim LaHaye",
+      "category": "character-emotions",
+      "sizeBytes": 3194949
+    },
+    {
+      "id": "local-36",
+      "fileName": "Straight Talk_ Overcoming Emoti - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on CHARACTER, TEMPERAMENT and EMOTIONS\\CHARACTER, TEMPERAMENT and EMOTIONS\\Straight Talk_ Overcoming Emoti - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "title": "Straight Talk Overcoming Emoti",
+      "author": "Joyce Meyer",
+      "category": "character-emotions",
+      "sizeBytes": 1030679
+    },
+    {
+      "id": "local-37",
+      "fileName": "Why_You_Act_the_Way_You_Do Tim LaHaye (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on CHARACTER, TEMPERAMENT and EMOTIONS\\CHARACTER, TEMPERAMENT and EMOTIONS\\Why_You_Act_the_Way_You_Do Tim LaHaye (Naijasermons.com.ng).pdf",
+      "title": "Why You Act the Way You Do",
+      "author": "Tim LaHaye",
+      "category": "character-emotions",
+      "sizeBytes": 3396585
+    },
+    {
+      "id": "local-38",
+      "fileName": "costofdiscipleship-bonhoeffer-peterhorne (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on DISCIPLESHIP\\DISCIPLESHIP\\costofdiscipleship-bonhoeffer-peterhorne (Naijasermons.com.ng).pdf",
+      "title": "costofdiscipleship-bonhoeffer-peterhorne",
+      "author": "Ministry Classic",
+      "category": "discipleship",
+      "sizeBytes": 766654
+    },
+    {
+      "id": "local-39",
+      "fileName": "Practical Discipleship _by _Zac Poonen (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on DISCIPLESHIP\\DISCIPLESHIP\\Practical Discipleship _by _Zac Poonen (Naijasermons.com.ng).pdf",
+      "title": "Practical Discipleship",
+      "author": "Zac Poonen",
+      "category": "discipleship",
+      "sizeBytes": 923337
+    },
+    {
+      "id": "local-40",
+      "fileName": "The Beloved Disciple - Beth Moore (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on DISCIPLESHIP\\DISCIPLESHIP\\The Beloved Disciple - Beth Moore (Naijasermons.com.ng).pdf",
+      "title": "The Beloved Disciple",
+      "author": "Beth Moore",
+      "category": "discipleship",
+      "sizeBytes": 1592297
+    },
+    {
+      "id": "local-41",
+      "fileName": "TRUE DISCIPLES (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on DISCIPLESHIP\\DISCIPLESHIP\\TRUE DISCIPLES (Naijasermons.com.ng).pdf",
+      "title": "TRUE DISCIPLES",
+      "author": "Ministry Classic",
+      "category": "discipleship",
+      "sizeBytes": 280946
+    },
+    {
+      "id": "local-42",
+      "fileName": "Evangelism by Fire_ Keys for Ef - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\Evangelism by Fire_ Keys for Ef - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "title": "Evangelism by Fire Keys for Ef",
+      "author": "Reinhard Bonnke",
+      "category": "evangelism",
+      "sizeBytes": 1067959
+    },
+    {
+      "id": "local-43",
+      "fileName": "Evangelism Made Personal - Mark Copeland (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\Evangelism Made Personal - Mark Copeland (Naijasermons.com.ng).pdf",
+      "title": "Evangelism Made Personal",
+      "author": "Mark Copeland",
+      "category": "evangelism",
+      "sizeBytes": 93774
+    },
+    {
+      "id": "local-44",
+      "fileName": "Join this Chariot_ Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\Join this Chariot_ Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "title": "Join this Chariot",
+      "author": "Chris Oyakhilome",
+      "category": "evangelism",
+      "sizeBytes": 1045979
+    },
+    {
+      "id": "local-45",
+      "fileName": "personal-evang - Gene Taylo (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\personal-evang - Gene Taylo (Naijasermons.com.ng).pdf",
+      "title": "personal-evang",
+      "author": "Gene Taylo",
+      "category": "evangelism",
+      "sizeBytes": 581739
+    },
+    {
+      "id": "local-46",
+      "fileName": "Praying Your Loved Ones into the Kingdom - Morris Cerullo (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\Praying Your Loved Ones into the Kingdom - Morris Cerullo (Naijasermons.com.ng).pdf",
+      "title": "Praying Your Loved Ones into the Kingdom",
+      "author": "Morris Cerullo",
+      "category": "evangelism",
+      "sizeBytes": 1620851
+    },
+    {
+      "id": "local-47",
+      "fileName": "Soulwinning - T.L. Osborn (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\Soulwinning - T.L. Osborn (Naijasermons.com.ng).pdf",
+      "title": "Soulwinning",
+      "author": "T.L. Osborn",
+      "category": "evangelism",
+      "sizeBytes": 11459297
+    },
+    {
+      "id": "local-48",
+      "fileName": "The MasterPlan Of Evangelism Robert M (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\The MasterPlan Of Evangelism Robert M (Naijasermons.com.ng).pdf",
+      "title": "The MasterPlan Of Evangelism Robert M",
+      "author": "Ministry Classic",
+      "category": "evangelism",
+      "sizeBytes": 291084
+    },
+    {
+      "id": "local-49",
+      "fileName": "Time is Running Out - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on EVANGELISM and SOUL WINNING\\Evangelism and Soul Winning\\Time is Running Out - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "title": "Time is Running Out",
+      "author": "Reinhard Bonnke",
+      "category": "evangelism",
+      "sizeBytes": 934084
+    },
+    {
+      "id": "local-50",
+      "fileName": "Andrew_Wommack_Living_in_the_Balance of Grace and Faith (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Andrew_Wommack_Living_in_the_Balance of Grace and Faith (Naijasermons.com.ng).pdf",
+      "title": "Living in the Balance of Grace and Faith",
+      "author": "Andrew Wommack",
+      "category": "faith",
+      "sizeBytes": 4367020
+    },
+    {
+      "id": "local-51",
+      "fileName": "Another Look at Faith - Kenneth W Hagin  (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Another Look at Faith - Kenneth W Hagin  (Naijasermons.com.ng).pdf",
+      "title": "Another Look at Faith",
+      "author": "Kenneth W Hagin",
+      "category": "faith",
+      "sizeBytes": 1153133
+    },
+    {
+      "id": "local-52",
+      "fileName": "Benson Idahosa - Strangers to Failure (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Benson Idahosa - Strangers to Failure (Naijasermons.com.ng).pdf",
+      "title": "Strangers to Failure",
+      "author": "Benson Idahosa",
+      "category": "faith",
+      "sizeBytes": 3026050
+    },
+    {
+      "id": "local-53",
+      "fileName": "DON'T LIMIT GOD - Charles Hunter (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\DON'T LIMIT GOD - Charles Hunter (Naijasermons.com.ng).pdf",
+      "title": "DON'T LIMIT GOD",
+      "author": "Charles Hunter",
+      "category": "faith",
+      "sizeBytes": 937351
+    },
+    {
+      "id": "local-54",
+      "fileName": "Faith and Patience_ The Power Twins - Kenneth Copeland (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Faith and Patience_ The Power Twins - Kenneth Copeland (Naijasermons.com.ng).pdf",
+      "title": "Faith and Patience The Power Twins",
+      "author": "Kenneth Copeland",
+      "category": "faith",
+      "sizeBytes": 215664
+    },
+    {
+      "id": "local-55",
+      "fileName": "Faith-of-Our-Fathers James Cardinal Gibbons (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Faith-of-Our-Fathers James Cardinal Gibbons (Naijasermons.com.ng).pdf",
+      "title": "Faith-of-Our-Fathers James Cardinal Gibbons",
+      "author": "Ministry Classic",
+      "category": "faith",
+      "sizeBytes": 2388664
+    },
+    {
+      "id": "local-56",
+      "fileName": "Faith_ The Link with Gods Power - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Faith_ The Link with Gods Power - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "title": "Faith The Link with Gods Power",
+      "author": "Reinhard Bonnke",
+      "category": "faith",
+      "sizeBytes": 1240850
+    },
+    {
+      "id": "local-57",
+      "fileName": "Force of Faith - Kenneth Copeland (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Force of Faith - Kenneth Copeland (Naijasermons.com.ng).pdf",
+      "title": "Force of Faith",
+      "author": "Kenneth Copeland",
+      "category": "faith",
+      "sizeBytes": 319004
+    },
+    {
+      "id": "local-58",
+      "fileName": "From_Faith_to Faith_Watchman Nee (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\From_Faith_to Faith_Watchman Nee (Naijasermons.com.ng).pdf",
+      "title": "From Faith to Faith",
+      "author": "Watchman Nee",
+      "category": "faith",
+      "sizeBytes": 447691
+    },
+    {
+      "id": "local-59",
+      "fileName": "george-muller-man-of-faith-and-miracles (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\george-muller-man-of-faith-and-miracles (Naijasermons.com.ng).pdf",
+      "title": "george-muller-man-of-faith-and-miracles",
+      "author": "Ministry Classic",
+      "category": "faith",
+      "sizeBytes": 650759
+    },
+    {
+      "id": "local-60",
+      "fileName": "Hardness of Heart - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Hardness of Heart - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "Hardness of Heart",
+      "author": "Andrew Wommack",
+      "category": "faith",
+      "sizeBytes": 360062
+    },
+    {
+      "id": "local-61",
+      "fileName": "How to Make Your Faith Work - Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\How to Make Your Faith Work - Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "title": "How to Make Your Faith Work",
+      "author": "Chris Oyakhilome",
+      "category": "faith",
+      "sizeBytes": 470035
+    },
+    {
+      "id": "local-62",
+      "fileName": "HOW TO MAKE YOUR FAITH WORK DAG HEWARDS MILLS (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\HOW TO MAKE YOUR FAITH WORK DAG HEWARDS MILLS (Naijasermons.com.ng).pdf",
+      "title": "HOW TO MAKE YOUR FAITH WORK DAG HEWARDS MILLS",
+      "author": "Ministry Classic",
+      "category": "faith",
+      "sizeBytes": 420914
+    },
+    {
+      "id": "local-63",
+      "fileName": "Kenneth E Hagin - FAITH By Saying and Praying (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Kenneth E Hagin - FAITH By Saying and Praying (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "FAITH By Saying and Praying",
+      "category": "faith",
+      "sizeBytes": 704882
+    },
+    {
+      "id": "local-64",
+      "fileName": "Kenneth E Hagin - Mountain Moving Faith (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Kenneth E Hagin - Mountain Moving Faith (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "Mountain Moving Faith",
+      "category": "faith",
+      "sizeBytes": 745409
+    },
+    {
+      "id": "local-65",
+      "fileName": "Kenneth E Hagin - The Real Faith (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Kenneth E Hagin - The Real Faith (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "The Real Faith",
+      "category": "faith",
+      "sizeBytes": 679566
+    },
+    {
+      "id": "local-66",
+      "fileName": "Kenneth Hagin - What Faith Is (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Kenneth Hagin - What Faith Is (Naijasermons.com.ng).pdf",
+      "title": "What Faith Is",
+      "author": "Kenneth E. Hagin",
+      "category": "faith",
+      "sizeBytes": 1096755
+    },
+    {
+      "id": "local-67",
+      "fileName": "Kenneth-E-Hagin-Exceedingly Growing Faith (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Kenneth-E-Hagin-Exceedingly Growing Faith (Naijasermons.com.ng).pdf",
+      "title": "Kenneth-E-Hagin-Exceedingly Growing Faith",
+      "author": "Ministry Classic",
+      "category": "faith",
+      "sizeBytes": 2185169
+    },
+    {
+      "id": "local-68",
+      "fileName": "Legacy of Faith_ T.L. Osborn - T.L. Osborn (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Legacy of Faith_ T.L. Osborn - T.L. Osborn (Naijasermons.com.ng).pdf",
+      "title": "Legacy of Faith  - T.L. Osborn",
+      "author": "T.L. Osborn",
+      "category": "faith",
+      "sizeBytes": 1162919
+    },
+    {
+      "id": "local-69",
+      "fileName": "Oral Roberts - Seed-Faith  (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Oral Roberts - Seed-Faith  (Naijasermons.com.ng).pdf",
+      "title": "Seed-Faith",
+      "author": "Oral Roberts",
+      "category": "faith",
+      "sizeBytes": 2203054
+    },
+    {
+      "id": "local-70",
+      "fileName": "Smith Wigglesworth - The Apostles of Faith (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Smith Wigglesworth - The Apostles of Faith (Naijasermons.com.ng).pdf",
+      "title": "The Apostles of Faith",
+      "author": "Smith Wigglesworth",
+      "category": "faith",
+      "sizeBytes": 584040
+    },
+    {
+      "id": "local-71",
+      "fileName": "Smith Wigglesworth Ever increasing Faith (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Smith Wigglesworth Ever increasing Faith (Naijasermons.com.ng).pdf",
+      "title": "Ever increasing Faith",
+      "author": "Smith Wigglesworth",
+      "category": "faith",
+      "sizeBytes": 874123
+    },
+    {
+      "id": "local-72",
+      "fileName": "Smith Wigglesworth-Faith_That_Prevails (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\Smith Wigglesworth-Faith_That_Prevails (Naijasermons.com.ng).pdf",
+      "title": "Faith That Prevails",
+      "author": "Smith Wigglesworth",
+      "category": "faith",
+      "sizeBytes": 227638
+    },
+    {
+      "id": "local-73",
+      "fileName": "TRUE FAITH - Collins Urkuhart (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on FAITH\\FAITH\\TRUE FAITH - Collins Urkuhart (Naijasermons.com.ng).pdf",
+      "title": "TRUE FAITH",
+      "author": "Collins Urkuhart",
+      "category": "faith",
+      "sizeBytes": 317429
+    },
+    {
+      "id": "local-74",
+      "fileName": "God's Generals Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's Generals Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God's Generals",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 13552887
+    },
+    {
+      "id": "local-75",
+      "fileName": "God's Generals_ Evan Roberts - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's Generals_ Evan Roberts - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God's Generals Evan Roberts",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 446802
+    },
+    {
+      "id": "local-76",
+      "fileName": "God's Generals_ The Healing Evangelists - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's Generals_ The Healing Evangelists - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God's Generals The Healing Evangelists",
+      "author": "Roberts Liardon",
+      "category": "healing",
+      "sizeBytes": 1034351
+    },
+    {
+      "id": "local-77",
+      "fileName": "God's Generals_ The Martyrs - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's Generals_ The Martyrs - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God's Generals The Martyrs",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 8990340
+    },
+    {
+      "id": "local-78",
+      "fileName": "God's Generals_ The Missionarie - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's Generals_ The Missionarie - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God's Generals The Missionarie",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 3453232
+    },
+    {
+      "id": "local-79",
+      "fileName": "God's Generals_ The Revivalists - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's Generals_ The Revivalists - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God's Generals The Revivalists",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 1536465
+    },
+    {
+      "id": "local-80",
+      "fileName": "God's Generals_ William Branham - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's Generals_ William Branham - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God's Generals William Branham",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 476464
+    },
+    {
+      "id": "local-81",
+      "fileName": "God's_Generals__The_Martyrs (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God's_Generals__The_Martyrs (Naijasermons.com.ng).pdf",
+      "title": "God's Generals The Martyrs",
+      "author": "Ministry Classic",
+      "category": "gods-generals",
+      "sizeBytes": 8996408
+    },
+    {
+      "id": "local-82",
+      "fileName": "Gods Generals_ The Roaring Reformers (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\Gods Generals_ The Roaring Reformers (Naijasermons.com.ng).pdf",
+      "title": "Gods Generals The Roaring Reformers",
+      "author": "Ministry Classic",
+      "category": "gods-generals",
+      "sizeBytes": 6039339
+    },
+    {
+      "id": "local-83",
+      "fileName": "Gods Generals_ Why They Succeed - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\Gods Generals_ Why They Succeed - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "Gods Generals Why They Succeed",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 19103682
+    },
+    {
+      "id": "local-84",
+      "fileName": "God_s Generals_ Smith Wiggleswo - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\God_s Generals_ Smith Wiggleswo - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "God s Generals Smith Wiggleswo",
+      "author": "Roberts Liardon",
+      "category": "gods-generals",
+      "sizeBytes": 393047
+    },
+    {
+      "id": "local-85",
+      "fileName": "Roberts-Lairdon-Asuza-Street-Revival (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on GOD'S GENERALS\\GOD'S GENERALS\\Roberts-Lairdon-Asuza-Street-Revival (Naijasermons.com.ng).pdf",
+      "title": "Roberts-Lairdon-Asuza-Street-Revival",
+      "author": "Ministry Classic",
+      "category": "gods-generals",
+      "sizeBytes": 1706523
+    },
+    {
+      "id": "local-86",
+      "fileName": "100 Divine Healing Facts - T. L. Osborn (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\100 Divine Healing Facts - T. L. Osborn (Naijasermons.com.ng).pdf",
+      "title": "100 Divine Healing Facts",
+      "author": "T.L. Osborn",
+      "category": "healing",
+      "sizeBytes": 992082
+    },
+    {
+      "id": "local-87",
+      "fileName": "3 Most Important Steps to Your Better Health - Oral Roberts (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\3 Most Important Steps to Your Better Health - Oral Roberts (Naijasermons.com.ng).pdf",
+      "title": "3 Most Important Steps to Your Better Health",
+      "author": "Oral Roberts",
+      "category": "healing",
+      "sizeBytes": 893268
+    },
+    {
+      "id": "local-88",
+      "fileName": "Divine_Healing John G Lake (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Divine_Healing John G Lake (Naijasermons.com.ng).pdf",
+      "title": "Divine Healing",
+      "author": "John G. Lake",
+      "category": "healing",
+      "sizeBytes": 5235075
+    },
+    {
+      "id": "local-89",
+      "fileName": "Handbook For Healing - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Handbook For Healing - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "title": "Handbook For Healing",
+      "author": "Charles and Frances Hunter",
+      "category": "healing",
+      "sizeBytes": 455981
+    },
+    {
+      "id": "local-90",
+      "fileName": "Healing - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Healing - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "title": "Healing",
+      "author": "Charles and Frances Hunter",
+      "category": "healing",
+      "sizeBytes": 1126793
+    },
+    {
+      "id": "local-91",
+      "fileName": "Healing The Sick T L Osborn (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Healing The Sick T L Osborn (Naijasermons.com.ng).pdf",
+      "title": "Healing The Sick T L Osborn",
+      "author": "Ministry Classic",
+      "category": "healing",
+      "sizeBytes": 893105
+    },
+    {
+      "id": "local-92",
+      "fileName": "Healing-Belongs-to-Us (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Healing-Belongs-to-Us (Naijasermons.com.ng).pdf",
+      "title": "Healing-Belongs-to-Us",
+      "author": "Ministry Classic",
+      "category": "healing",
+      "sizeBytes": 1415962
+    },
+    {
+      "id": "local-93",
+      "fileName": "How_To_Heal_The_Sick - Charles_Hunter_Frances_Hunter (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\How_To_Heal_The_Sick - Charles_Hunter_Frances_Hunter (Naijasermons.com.ng).pdf",
+      "title": "How To Heal The Sick -  Frances Hunter",
+      "author": "Charles Hunter",
+      "category": "healing",
+      "sizeBytes": 888045
+    },
+    {
+      "id": "local-94",
+      "fileName": "John G Lake On Healing - John G. Lake (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\John G Lake On Healing - John G. Lake (Naijasermons.com.ng).pdf",
+      "title": "John G Lake On Healing",
+      "author": "John G. Lake",
+      "category": "healing",
+      "sizeBytes": 851580
+    },
+    {
+      "id": "local-95",
+      "fileName": "Kenneth E Hagin - Healing Belongs to Us (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Kenneth E Hagin - Healing Belongs to Us (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "Healing Belongs to Us",
+      "category": "healing",
+      "sizeBytes": 1415962
+    },
+    {
+      "id": "local-96",
+      "fileName": "Kenneth E Hagin - Redeemed From Poverty, Sickness, and Spiritual Death  (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Kenneth E Hagin - Redeemed From Poverty, Sickness, and Spiritual Death  (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "Redeemed From Poverty, Sickness, and Spiritual Death",
+      "category": "healing",
+      "sizeBytes": 1589924
+    },
+    {
+      "id": "local-97",
+      "fileName": "Kenneth E Hagin - The Key to Scriptural Healing (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Kenneth E Hagin - The Key to Scriptural Healing (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "The Key to Scriptural Healing",
+      "category": "healing",
+      "sizeBytes": 1425992
+    },
+    {
+      "id": "local-98",
+      "fileName": "Lord, I Want To Be Whole - Stormie Omartian (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Lord, I Want To Be Whole - Stormie Omartian (Naijasermons.com.ng).pdf",
+      "title": "Lord, I Want To Be Whole",
+      "author": "Stormie Omartian",
+      "category": "healing",
+      "sizeBytes": 715936
+    },
+    {
+      "id": "local-99",
+      "fileName": "Oral Roberts - If You Need Healing Do These Things (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\Oral Roberts - If You Need Healing Do These Things (Naijasermons.com.ng).pdf",
+      "title": "If You Need Healing Do These Things",
+      "author": "Oral Roberts",
+      "category": "healing",
+      "sizeBytes": 2212302
+    },
+    {
+      "id": "local-100",
+      "fileName": "sit walk & stand- Watchman Nee (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\sit walk & stand- Watchman Nee (Naijasermons.com.ng).pdf",
+      "title": "sit walk & stand",
+      "author": "Watchman Nee",
+      "category": "healing",
+      "sizeBytes": 387571
+    },
+    {
+      "id": "local-101",
+      "fileName": "The Healing Balm - David O. Oyedepo (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\The Healing Balm - David O. Oyedepo (Naijasermons.com.ng).pdf",
+      "title": "The Healing Balm",
+      "author": "David O. Oyedepo",
+      "category": "healing",
+      "sizeBytes": 453224
+    },
+    {
+      "id": "local-102",
+      "fileName": "the lords healing touch - kathryn kuhlman (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\the lords healing touch - kathryn kuhlman (Naijasermons.com.ng).pdf",
+      "title": "the lords healing touch",
+      "author": "Kathryn Kuhlman",
+      "category": "healing",
+      "sizeBytes": 176674
+    },
+    {
+      "id": "local-103",
+      "fileName": "TRUE HEALING Colin Urquhart (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEALING\\HEALING\\TRUE HEALING Colin Urquhart (Naijasermons.com.ng).pdf",
+      "title": "TRUE HEALING",
+      "author": "Colin Urquhart",
+      "category": "healing",
+      "sizeBytes": 367146
+    },
+    {
+      "id": "local-104",
+      "fileName": "Finding God's Will _by _Zac Poonen (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\Finding God's Will _by _Zac Poonen (Naijasermons.com.ng).pdf",
+      "title": "Finding God's Will",
+      "author": "Zac Poonen",
+      "category": "hearing-from-god",
+      "sizeBytes": 739027
+    },
+    {
+      "id": "local-105",
+      "fileName": "How to Find, Follow, Fulfill Godswill - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\How to Find, Follow, Fulfill Godswill - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "How to Find, Follow, Fulfill Godswill",
+      "author": "Andrew Wommack",
+      "category": "hearing-from-god",
+      "sizeBytes": 1418080
+    },
+    {
+      "id": "local-106",
+      "fileName": "How to Hear from God - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\How to Hear from God - Joyce Meyer (Naijasermons.com.ng).pdf",
+      "title": "How to Hear from God",
+      "author": "Joyce Meyer",
+      "category": "hearing-from-god",
+      "sizeBytes": 739457
+    },
+    {
+      "id": "local-107",
+      "fileName": "How You Can Be Led By The Spirit of God By Kenneth E. Hagin (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\How You Can Be Led By The Spirit of God By Kenneth E. Hagin (Naijasermons.com.ng).pdf",
+      "title": "How You Can Be Led By The Spirit of God",
+      "author": "Kenneth E. Hagin",
+      "category": "hearing-from-god",
+      "sizeBytes": 1229900
+    },
+    {
+      "id": "local-108",
+      "fileName": "Kenneth E. Hagin - Plans_ Purposes and Pursuits (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\Kenneth E. Hagin - Plans_ Purposes and Pursuits (Naijasermons.com.ng).pdf",
+      "title": "Plans Purposes and Pursuits",
+      "author": "Kenneth E. Hagin",
+      "category": "hearing-from-god",
+      "sizeBytes": 2374256
+    },
+    {
+      "id": "local-109",
+      "fileName": "Knowing God's Ways _by _Zac Poonen (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\Knowing God's Ways _by _Zac Poonen (Naijasermons.com.ng).pdf",
+      "title": "Knowing God's Ways",
+      "author": "Zac Poonen",
+      "category": "hearing-from-god",
+      "sizeBytes": 1056998
+    },
+    {
+      "id": "local-110",
+      "fileName": "Tune-In-to-the-Voice-of-God_kenneth Copeland (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\Tune-In-to-the-Voice-of-God_kenneth Copeland (Naijasermons.com.ng).pdf",
+      "title": "Tune-In-to-the-Voice-of-God",
+      "author": "Kenneth Copeland",
+      "category": "hearing-from-god",
+      "sizeBytes": 1745059
+    },
+    {
+      "id": "local-111",
+      "fileName": "Understanding Divine Direction - David Oyedepo (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on HEARING FROM GOD AND GOD'S WILL\\Hearing from God and God's will\\Understanding Divine Direction - David Oyedepo (Naijasermons.com.ng).pdf",
+      "title": "Understanding Divine Direction",
+      "author": "David Oyedepo",
+      "category": "hearing-from-god",
+      "sizeBytes": 250452
+    },
+    {
+      "id": "local-112",
+      "fileName": "Baptism in thhe Holy Spirit Derek Prince (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Baptism in thhe Holy Spirit Derek Prince (Naijasermons.com.ng).pdf",
+      "title": "Baptism in thhe Holy Spirit",
+      "author": "Derek Prince",
+      "category": "holy-spirit",
+      "sizeBytes": 883130
+    },
+    {
+      "id": "local-113",
+      "fileName": "Benny Hinn- Good Morning Holy Spirit (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Benny Hinn- Good Morning Holy Spirit (Naijasermons.com.ng).pdf",
+      "title": "Good Morning Holy Spirit",
+      "author": "Benny Hinn",
+      "category": "holy-spirit",
+      "sizeBytes": 2471525
+    },
+    {
+      "id": "local-114",
+      "fileName": "Bonnke_Baptism In The Holy Spirit (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Bonnke_Baptism In The Holy Spirit (Naijasermons.com.ng).pdf",
+      "title": "Bonnke Baptism In The Holy Spirit",
+      "author": "Ministry Classic",
+      "category": "holy-spirit",
+      "sizeBytes": 191737
+    },
+    {
+      "id": "local-115",
+      "fileName": "Dag Heward-Mills - THE SWEET INFLUENCES OF THE HOLY SPIRIT (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Dag Heward-Mills - THE SWEET INFLUENCES OF THE HOLY SPIRIT (Naijasermons.com.ng).pdf",
+      "title": "THE SWEET INFLUENCES OF THE HOLY SPIRIT",
+      "author": "Dag Heward-Mills",
+      "category": "holy-spirit",
+      "sizeBytes": 423618
+    },
+    {
+      "id": "local-116",
+      "fileName": "Fresh Wind, Fresh Fire - Jim Cymbala (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Fresh Wind, Fresh Fire - Jim Cymbala (Naijasermons.com.ng).pdf",
+      "title": "Fresh Wind, Fresh Fire",
+      "author": "Jim Cymbala",
+      "category": "holy-spirit",
+      "sizeBytes": 776662
+    },
+    {
+      "id": "local-117",
+      "fileName": "Fruits of the spirit - Pastor E A Adeboye (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Fruits of the spirit - Pastor E A Adeboye (Naijasermons.com.ng).pdf",
+      "title": "Fruits of the spirit",
+      "author": "Pastor E A Adeboye",
+      "category": "holy-spirit",
+      "sizeBytes": 1641149
+    },
+    {
+      "id": "local-118",
+      "fileName": "Holy Spirit - Revelation and Revolution - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Holy Spirit - Revelation and Revolution - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "title": "Holy Spirit - Revelation and Revolution",
+      "author": "Reinhard Bonnke",
+      "category": "holy-spirit",
+      "sizeBytes": 925460
+    },
+    {
+      "id": "local-119",
+      "fileName": "Holy Spirit And You- Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Holy Spirit And You- Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "title": "Holy Spirit And You",
+      "author": "Chris Oyakhilome",
+      "category": "holy-spirit",
+      "sizeBytes": 682775
+    },
+    {
+      "id": "local-120",
+      "fileName": "Holy Spirit my senior partner - Yonggi cho (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Holy Spirit my senior partner - Yonggi cho (Naijasermons.com.ng).pdf",
+      "title": "Holy Spirit my senior partner",
+      "author": "Yonggi Cho",
+      "category": "holy-spirit",
+      "sizeBytes": 1748572
+    },
+    {
+      "id": "local-121",
+      "fileName": "How You Can Be Led By The Spirit of God By Kenneth E. Hagin (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\How You Can Be Led By The Spirit of God By Kenneth E. Hagin (Naijasermons.com.ng).pdf",
+      "title": "How You Can Be Led By The Spirit of God",
+      "author": "Kenneth E. Hagin",
+      "category": "holy-spirit",
+      "sizeBytes": 1229900
+    },
+    {
+      "id": "local-122",
+      "fileName": "John G Lake The Baptism in the Holy Ghost (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\John G Lake The Baptism in the Holy Ghost (Naijasermons.com.ng).pdf",
+      "title": "The Baptism in the Holy Ghost",
+      "author": "John G. Lake",
+      "category": "holy-spirit",
+      "sizeBytes": 162139
+    },
+    {
+      "id": "local-123",
+      "fileName": "John G Lake The Holy Ghost Made Manifest (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\John G Lake The Holy Ghost Made Manifest (Naijasermons.com.ng).pdf",
+      "title": "The Holy Ghost Made Manifest",
+      "author": "John G. Lake",
+      "category": "holy-spirit",
+      "sizeBytes": 83635
+    },
+    {
+      "id": "local-124",
+      "fileName": "Kenneth E Hagin - He Gave Gifts Unto Men, A Biblical Approach to Apostles, Prophets and Pastors (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Kenneth E Hagin - He Gave Gifts Unto Men, A Biblical Approach to Apostles, Prophets and Pastors (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "He Gave Gifts Unto Men, A Biblical Approach to Apostles, Prophets and Pastors",
+      "category": "holy-spirit",
+      "sizeBytes": 755805
+    },
+    {
+      "id": "local-125",
+      "fileName": "Kenneth E Hagin - How To Be Led By The Spirit Of God (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Kenneth E Hagin - How To Be Led By The Spirit Of God (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "How To Be Led By The Spirit Of God",
+      "category": "holy-spirit",
+      "sizeBytes": 669627
+    },
+    {
+      "id": "local-126",
+      "fileName": "Kenneth E Hagin - The Bible Evidence of the Baptism of the Holy Spirit (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Kenneth E Hagin - The Bible Evidence of the Baptism of the Holy Spirit (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin",
+      "author": "The Bible Evidence of the Baptism of the Holy Spirit",
+      "category": "holy-spirit",
+      "sizeBytes": 359674
+    },
+    {
+      "id": "local-127",
+      "fileName": "Kenneth-E-Hagin-The-Gift-of-Prophecy (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Kenneth-E-Hagin-The-Gift-of-Prophecy (Naijasermons.com.ng).pdf",
+      "title": "Kenneth-E-Hagin-The-Gift-of-Prophecy",
+      "author": "Ministry Classic",
+      "category": "holy-spirit",
+      "sizeBytes": 1373352
+    },
+    {
+      "id": "local-128",
+      "fileName": "Kenneth-E-Hagin-WhyTongues (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Kenneth-E-Hagin-WhyTongues (Naijasermons.com.ng).pdf",
+      "title": "Kenneth-E-Hagin-WhyTongues",
+      "author": "Ministry Classic",
+      "category": "holy-spirit",
+      "sizeBytes": 501408
+    },
+    {
+      "id": "local-129",
+      "fileName": "Kenneth_E_Hagin_Seven_Vital_Steps to Receiving the Holy Spirit (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Kenneth_E_Hagin_Seven_Vital_Steps to Receiving the Holy Spirit (Naijasermons.com.ng).pdf",
+      "title": "Kenneth E Hagin Seven Vital Steps to Receiving the Holy Spirit",
+      "author": "Ministry Classic",
+      "category": "holy-spirit",
+      "sizeBytes": 1214179
+    },
+    {
+      "id": "local-130",
+      "fileName": "Knowing People by the Spirit - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Knowing People by the Spirit - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "Knowing People by the Spirit",
+      "author": "Roberts Liardon",
+      "category": "holy-spirit",
+      "sizeBytes": 2335060
+    },
+    {
+      "id": "local-131",
+      "fileName": "Knowledge of the Holy - A.W. Tozer (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Knowledge of the Holy - A.W. Tozer (Naijasermons.com.ng).pdf",
+      "title": "Knowledge of the Holy",
+      "author": "A.W. Tozer",
+      "category": "holy-spirit",
+      "sizeBytes": 1012203
+    },
+    {
+      "id": "local-132",
+      "fileName": "Lead Me, Holy Spirit - Stormie Omartian (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Lead Me, Holy Spirit - Stormie Omartian (Naijasermons.com.ng).pdf",
+      "title": "Lead Me, Holy Spirit",
+      "author": "Stormie Omartian",
+      "category": "holy-spirit",
+      "sizeBytes": 1164779
+    },
+    {
+      "id": "local-133",
+      "fileName": "Living a Life of Fire - Reinhar - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Living a Life of Fire - Reinhar - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "title": "Living a Life of Fire - Reinhar",
+      "author": "Reinhard Bonnke",
+      "category": "holy-spirit",
+      "sizeBytes": 10685061
+    },
+    {
+      "id": "local-134",
+      "fileName": "Pray in the Spirit - Arthur Wallis (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Pray in the Spirit - Arthur Wallis (Naijasermons.com.ng).pdf",
+      "title": "Pray in the Spirit",
+      "author": "Arthur Wallis",
+      "category": "holy-spirit",
+      "sizeBytes": 718964
+    },
+    {
+      "id": "local-135",
+      "fileName": "School of the Spirit - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\School of the Spirit - Roberts Liardon (Naijasermons.com.ng).pdf",
+      "title": "School of the Spirit",
+      "author": "Roberts Liardon",
+      "category": "holy-spirit",
+      "sizeBytes": 2016669
+    },
+    {
+      "id": "local-136",
+      "fileName": "Seven Things the Holy Spirit Wi - Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Seven Things the Holy Spirit Wi - Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "title": "Seven Things the Holy Spirit Wi",
+      "author": "Chris Oyakhilome",
+      "category": "holy-spirit",
+      "sizeBytes": 556166
+    },
+    {
+      "id": "local-137",
+      "fileName": "Seventy Reasons for Speaking in - Bill Hamon (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Seventy Reasons for Speaking in - Bill Hamon (Naijasermons.com.ng).pdf",
+      "title": "Seventy Reasons for Speaking in",
+      "author": "Bill Hamon",
+      "category": "holy-spirit",
+      "sizeBytes": 1162243
+    },
+    {
+      "id": "local-138",
+      "fileName": "Taking Action_ Receiving and Operating the Gifts and Power of Holy Spirit - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Taking Action_ Receiving and Operating the Gifts and Power of Holy Spirit - Reinhard Bonnke (Naijasermons.com.ng).pdf",
+      "title": "Taking Action Receiving and Operating the Gifts and Power of Holy Spirit",
+      "author": "Reinhard Bonnke",
+      "category": "holy-spirit",
+      "sizeBytes": 1070852
+    },
+    {
+      "id": "local-139",
+      "fileName": "The Greatest Power in the World Kathryn Kuhlman (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Greatest Power in the World Kathryn Kuhlman (Naijasermons.com.ng).pdf",
+      "title": "The Greatest Power in the World",
+      "author": "Kathryn Kuhlman",
+      "category": "holy-spirit",
+      "sizeBytes": 1573948
+    },
+    {
+      "id": "local-140",
+      "fileName": "The Holy Spirit and His Gifts - Kenneth E. Hagin (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Holy Spirit and His Gifts - Kenneth E. Hagin (Naijasermons.com.ng).pdf",
+      "title": "The Holy Spirit and His Gifts",
+      "author": "Kenneth E. Hagin",
+      "category": "holy-spirit",
+      "sizeBytes": 1164588
+    },
+    {
+      "id": "local-141",
+      "fileName": "The Holy Spirit in the Now I - Oral Roberts (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Holy Spirit in the Now I - Oral Roberts (Naijasermons.com.ng).pdf",
+      "title": "The Holy Spirit in the Now I",
+      "author": "Oral Roberts",
+      "category": "holy-spirit",
+      "sizeBytes": 1251762
+    },
+    {
+      "id": "local-142",
+      "fileName": "The Holy Spirit in the Now II - Oral Roberts (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Holy Spirit in the Now II - Oral Roberts (Naijasermons.com.ng).pdf",
+      "title": "The Holy Spirit in the Now II",
+      "author": "Oral Roberts",
+      "category": "holy-spirit",
+      "sizeBytes": 1241242
+    },
+    {
+      "id": "local-143",
+      "fileName": "The Holy Spirit in the Now III - Oral Roberts (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Holy Spirit in the Now III - Oral Roberts (Naijasermons.com.ng).pdf",
+      "title": "The Holy Spirit in the Now III",
+      "author": "Oral Roberts",
+      "category": "holy-spirit",
+      "sizeBytes": 1042734
+    },
+    {
+      "id": "local-144",
+      "fileName": "The Holy Spirit in the Now V - Oral Roberts (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Holy Spirit in the Now V - Oral Roberts (Naijasermons.com.ng).pdf",
+      "title": "The Holy Spirit in the Now V",
+      "author": "Oral Roberts",
+      "category": "holy-spirit",
+      "sizeBytes": 1550029
+    },
+    {
+      "id": "local-145",
+      "fileName": "The Holy Spirit, Governor of the Kingdom-Dr. Myles Munroe (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Holy Spirit, Governor of the Kingdom-Dr. Myles Munroe (Naijasermons.com.ng).pdf",
+      "title": "The Holy Spirit, Governor of the Kingdom-Dr.",
+      "author": "Myles Munroe",
+      "category": "holy-spirit",
+      "sizeBytes": 5558692
+    },
+    {
+      "id": "local-146",
+      "fileName": "The Law of Recognition (The Law - Mike Murdock (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Law of Recognition (The Law - Mike Murdock (Naijasermons.com.ng).pdf",
+      "title": "The Law of Recognition (The Law",
+      "author": "Mike Murdock",
+      "category": "holy-spirit",
+      "sizeBytes": 2165085
+    },
+    {
+      "id": "local-147",
+      "fileName": "The Most Important Person on Ea - Myles Munroe (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Most Important Person on Ea - Myles Munroe (Naijasermons.com.ng).pdf",
+      "title": "The Most Important Person on Ea",
+      "author": "Myles Munroe",
+      "category": "holy-spirit",
+      "sizeBytes": 966883
+    },
+    {
+      "id": "local-148",
+      "fileName": "The New You & The Holy Spirit - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The New You & The Holy Spirit - Andrew Wommack (Naijasermons.com.ng).pdf",
+      "title": "The New You & The Holy Spirit",
+      "author": "Andrew Wommack",
+      "category": "holy-spirit",
+      "sizeBytes": 408878
+    },
+    {
+      "id": "local-149",
+      "fileName": "The Reality of the Person of the Holy Spirit - Howard-Browne (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Reality of the Person of the Holy Spirit - Howard-Browne (Naijasermons.com.ng).pdf",
+      "title": "The Reality of the Person of the Holy Spirit",
+      "author": "Howard-Browne",
+      "category": "holy-spirit",
+      "sizeBytes": 789141
+    },
+    {
+      "id": "local-150",
+      "fileName": "The Release of the Spirit by Watchman Nee (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Release of the Spirit by Watchman Nee (Naijasermons.com.ng).pdf",
+      "title": "The Release of the Spirit",
+      "author": "Watchman Nee",
+      "category": "holy-spirit",
+      "sizeBytes": 226354
+    },
+    {
+      "id": "local-151",
+      "fileName": "The Seven Spirit Of God _ Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Seven Spirit Of God _ Chris Oyakhilome (Naijasermons.com.ng).pdf",
+      "title": "The Seven Spirit Of God",
+      "author": "Chris Oyakhilome",
+      "category": "holy-spirit",
+      "sizeBytes": 1000445
+    },
+    {
+      "id": "local-152",
+      "fileName": "The Two Sides Of A Coin - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The Two Sides Of A Coin - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "title": "The Two Sides Of A Coin",
+      "author": "Charles and Frances Hunter",
+      "category": "holy-spirit",
+      "sizeBytes": 914036
+    },
+    {
+      "id": "local-153",
+      "fileName": "The_Holy_Spirit_Activating_God's power in your life_-_Billy_Graham (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\The_Holy_Spirit_Activating_God's power in your life_-_Billy_Graham (Naijasermons.com.ng).pdf",
+      "title": "The Holy Spirit Activating God's power in your life",
+      "author": "Billy Graham",
+      "category": "holy-spirit",
+      "sizeBytes": 1154105
+    },
+    {
+      "id": "local-154",
+      "fileName": "Tongues-Beyond-the-Upper-Room-Kenneth-Hagin (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Tongues-Beyond-the-Upper-Room-Kenneth-Hagin (Naijasermons.com.ng).pdf",
+      "title": "Tongues-Beyond-the-Upper-Room-Kenneth-Hagin",
+      "author": "Ministry Classic",
+      "category": "holy-spirit",
+      "sizeBytes": 1454874
+    },
+    {
+      "id": "local-155",
+      "fileName": "Watchman Nee - The-communion-of-the-holy-spirit (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Watchman Nee - The-communion-of-the-holy-spirit (Naijasermons.com.ng).pdf",
+      "title": "The-communion-of-the-holy-spirit",
+      "author": "Watchman Nee",
+      "category": "holy-spirit",
+      "sizeBytes": 676116
+    },
+    {
+      "id": "local-156",
+      "fileName": "Welcome,Holy Spirit-Benny Hinn (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Welcome,Holy Spirit-Benny Hinn (Naijasermons.com.ng).pdf",
+      "title": "Welcome,Holy Spirit",
+      "author": "Benny Hinn",
+      "category": "holy-spirit",
+      "sizeBytes": 2019811
+    },
+    {
+      "id": "local-157",
+      "fileName": "Why Should I Speak In Tongues_ - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Why Should I Speak In Tongues_ - Charles and Frances Hunter (Naijasermons.com.ng).pdf",
+      "title": "Why Should I Speak In Tongues",
+      "author": "Charles and Frances Hunter",
+      "category": "holy-spirit",
+      "sizeBytes": 1048113
+    },
+    {
+      "id": "local-158",
+      "fileName": "Your Power In The Holy Spirit - John G. Lake (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\Your Power In The Holy Spirit - John G. Lake (Naijasermons.com.ng).pdf",
+      "title": "Your Power In The Holy Spirit",
+      "author": "John G. Lake",
+      "category": "holy-spirit",
+      "sizeBytes": 837095
+    },
+    {
+      "id": "local-159",
+      "fileName": "[Roberts_Liardon]_The_School_of_the_Spirit_Operat (Naijasermons.com.ng).pdf",
+      "relativePath": "Books on the HOLY SPIRIT\\HOLY SPIRIT\\[Roberts_Liardon]_The_School_of_the_Spirit_Operat (Naijasermons.com.ng).pdf",
+      "title": "The School of the Spirit Operat",
+      "author": "Roberts Liardon",
+      "category": "holy-spirit",
+      "sizeBytes": 2016669
+    }
+  ]
+}

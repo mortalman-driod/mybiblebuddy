@@ -1,15 +1,21 @@
-const SHELL_CACHE = 'bible-buddy-shell-v7';
-const BIBLE_CACHE = 'bible-buddy-bible-v7';
-const AUDIO_CACHE = 'bible-buddy-audio-v7';
+const SHELL_CACHE = 'bible-buddy-shell-v8';
+const BIBLE_CACHE = 'bible-buddy-bible-v8';
+const AUDIO_CACHE = 'bible-buddy-audio-v8';
 
 const PRECACHE_URLS = [
   '/',
   '/bible',
   '/library',
+  '/devotional',
+  '/notes',
   '/chat',
   '/meditate',
   '/alarms',
+  '/settings',
   '/offline',
+  '/pdf.worker.min.mjs',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
   '/icons/icon-192.svg',
   '/icons/icon-512.svg',
 ];
@@ -113,6 +119,21 @@ self.addEventListener('fetch', (event) => {
         const cached = await caches.match(request);
         if (cached) return cached;
         if (request.mode === 'navigate') {
+          if (url.pathname.startsWith('/read/')) {
+            const shellCache = await caches.open(SHELL_CACHE);
+            const keys = await shellCache.keys();
+            const readShell = keys.find((k) => {
+              try {
+                return new URL(k.url).pathname.startsWith('/read/');
+              } catch {
+                return false;
+              }
+            });
+            if (readShell) {
+              const readMatch = await shellCache.match(readShell);
+              if (readMatch) return readMatch;
+            }
+          }
           const offlineFallback = await caches.match('/offline');
           if (offlineFallback) return offlineFallback;
         }

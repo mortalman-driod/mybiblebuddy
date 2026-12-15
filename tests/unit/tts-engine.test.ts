@@ -53,9 +53,10 @@ describe('WebSpeechEngine - Curated Pastoral & Devotional Voices', () => {
   it('exposes curated profiles plus clean device native default in getVoices', async () => {
     const engine = new WebSpeechEngine();
     const voices = await engine.getVoices();
-    expect(voices.length).toBe(7); // 6 curated profiles + 1 device default
-    expect(voices[0].voiceURI).toBe('preset:caleb-pastor');
+    expect(voices.length).toBe(8); // 7 curated profiles + 1 device default
+    expect(voices[0].voiceURI).toBe('voxchronos:announcer-studio-master:lagos-nigerian');
     expect(voices[0].default).toBe(true);
+    expect(voices.some((v) => v.voiceURI === 'preset:caleb-pastor')).toBe(true);
     expect(voices.some((v) => v.voiceURI === 'preset:system-default')).toBe(true);
   });
 });
@@ -370,9 +371,11 @@ describe('HybridTtsEngine - VoxChronos Studio, Pastoral Presets & Hugging Face V
       )
     ).toBe(true);
 
-    // Curated pastoral voices are present
+    // Curated pastoral & announcer profiles are present
+    expect(
+      voices.some((v) => v.voiceURI === 'voxchronos:announcer-studio-master:lagos-nigerian')
+    ).toBe(true);
     expect(voices.some((v) => v.voiceURI === 'preset:caleb-pastor')).toBe(true);
-    expect(voices.some((v) => v.voiceURI === 'preset:christopher-baritone')).toBe(true);
 
     // Hugging Face open-weights models are present
     const hfVoices = voices.filter((v) => v.voiceURI.startsWith('hf:'));
@@ -597,9 +600,10 @@ describe('HuggingFaceVoiceProfiles - Open-Weights Free Voices', () => {
 });
 
 describe('VoxChronos Voice Synthesis & Text Normalizer Engine', () => {
-  it('contains all 5 studio personas (male & female)', () => {
-    expect(VOXCHRONOS_PERSONAS.length).toBe(5);
+  it('contains all 6 studio personas (male & female)', () => {
+    expect(VOXCHRONOS_PERSONAS.length).toBe(6);
     const ids = VOXCHRONOS_PERSONAS.map((p) => p.id);
+    expect(ids).toContain('announcer-studio-master');
     expect(ids).toContain('marcus-male-baritone');
     expect(ids).toContain('elena-female-contralto');
     expect(ids).toContain('julian-male-bass');

@@ -8,6 +8,9 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
@@ -58,6 +61,7 @@ class BackgroundMediaService : Service() {
     }
 
     private var wakeLock: PowerManager.WakeLock? = null
+    private var audioFocusRequest: AudioFocusRequest? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -66,6 +70,7 @@ class BackgroundMediaService : Service() {
 
         if (action == ACTION_STOP_SERVICE) {
             isBackgroundPlayActive = false
+            abandonMediaAudioFocus()
             releaseWakeLock()
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -81,6 +86,9 @@ class BackgroundMediaService : Service() {
         isBackgroundPlayActive = isPlaying
         ensureChannel()
         acquireWakeLock()
+        if (isPlaying) {
+            requestMediaAudioFocus()
+        }
 
         val notification = buildNotification(title, artist, isPlaying)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -155,17 +163,53 @@ class BackgroundMediaService : Service() {
     }
 
     private fun commandPendingIntent(requestCode: Int, command: String): PendingIntent {
-        val intent = Intent(this, MainActivity::class.java).apply {
+        val intent = Intent(this, MediaCommandReceiver::class.java).apply {
             action = ACTION_BRIDGE_COMMAND
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
             putExtra(EXTRA_COMMAND, command)
         }
-        return PendingIntent.getActivity(
+        return PendingIntent.getBroadcast(
             this,
             requestCode,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+    }
+
+    private fun requestMediaAudioFocus() {
+        val am = getSystemService(AudioManager::class.java) ?: return
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val req = audioFocusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                    .setAcceptsDelayedFocusGain(true)
+                    .setOnAudioFocusChangeListener { _ -> }
+                    .build()
+                audioFocusRequest = req
+                am.requestAudioFocus(req)
+            } else {
+                @Suppress("DEPRECATION")
+                am.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun abandonMediaAudioFocus() {
+        val am = getSystemService(AudioManager::class.java) ?: return
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                audioFocusRequest?.let { am.abandonAudioFocusRequest(it) }
+            } else {
+                @Suppress("DEPRECATION")
+                am.abandonAudioFocus(null)
+            }
+        } catch (_: Exception) {
+        }
     }
 
     private fun acquireWakeLock() {
@@ -189,6 +233,7 @@ class BackgroundMediaService : Service() {
 
     override fun onDestroy() {
         isBackgroundPlayActive = false
+        abandonMediaAudioFocus()
         releaseWakeLock()
         super.onDestroy()
     }

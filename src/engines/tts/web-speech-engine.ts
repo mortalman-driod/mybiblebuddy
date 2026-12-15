@@ -284,8 +284,8 @@ export class WebSpeechEngine implements TtsEngine {
           artist: meta.author || 'My Bible Buddy',
           album: meta.bookTitle || 'My Bible Buddy E-Reader',
           artwork: [
-            { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-            { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
           ],
         });
       }

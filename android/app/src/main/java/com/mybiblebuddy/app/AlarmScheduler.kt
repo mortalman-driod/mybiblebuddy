@@ -80,6 +80,11 @@ object AlarmScheduler {
         }
     }
 
+    fun getAlarmsJson(context: Context): String {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_ALARMS_JSON, "[]") ?: "[]"
+    }
+
     fun saveAndScheduleAll(context: Context, alarmsJson: String) {
         val previous = loadAlarms(context)
         for (old in previous) {

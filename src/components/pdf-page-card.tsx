@@ -80,6 +80,7 @@ export const PdfPageCard: React.FC<PdfPageCardProps> = ({
   const [isNearViewport, setIsNearViewport] = useState<boolean>(isPriorityPage);
   const [rendering, setRendering] = useState<boolean>(false);
   const [renderedOnce, setRenderedOnce] = useState<boolean>(false);
+  const [hasExtractedText, setHasExtractedText] = useState<boolean>(true);
   const [pageSize, setPageSize] = useState<{ width: number; height: number }>(defaultSize);
 
   // Sync placeholder dimensions before individual page viewport is measured
@@ -210,6 +211,7 @@ export const PdfPageCard: React.FC<PdfPageCardProps> = ({
           ? fullPageText.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 0)
           : [];
         onPageParagraphsReady(pageNum, paras);
+        setHasExtractedText(paras.length > 0);
         setRenderedOnce(true);
         setRendering(false);
       } catch {
@@ -267,6 +269,20 @@ export const PdfPageCard: React.FC<PdfPageCardProps> = ({
           ref={canvasRef}
           className={`block absolute inset-0 ${rendering ? 'opacity-70' : 'opacity-100'}`}
         />
+
+        {!renderedOnce && rendering && (
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-[1] text-xs font-medium text-neutral-500">
+            Rendering Page {pageNum}...
+          </div>
+        )}
+
+        {pageNum === 1 && renderedOnce && !hasExtractedText && (
+          <div className="absolute bottom-3 inset-x-0 flex justify-center pointer-events-none z-[1] px-4">
+            <span className="px-3 py-1 rounded-full bg-neutral-900/75 text-white text-[11px] font-medium shadow">
+              Cover / Frontispiece — scroll down for contents
+            </span>
+          </div>
+        )}
 
         {/* Highlight Overlay Layer */}
         <div className="absolute inset-0 pointer-events-none z-[1]">

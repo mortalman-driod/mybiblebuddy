@@ -1,100 +1,1217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>My Bible Buddy — Offline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>My Bible Buddy — Offline Sanctuary</title>
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f8f4ec;
-      --card: #fffdf8;
-      --ink: #2b2118;
-      --muted: #6e5b49;
-      --accent: #8c5a2b;
+      --bg: #f6f0e4;
+      --bg-card: #fffdf8;
+      --bg-soft: #ede3d1;
+      --ink: #241b13;
+      --muted: #6c5947;
+      --accent: #9a5f25;
+      --accent-2: #c5893c;
       --border: rgba(140, 90, 43, 0.22);
+      --danger: #b9382c;
+      --ok: #2c7a52;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #16120e;
-        --card: #211a14;
-        --ink: #f5ede1;
-        --muted: #b8a694;
-        --accent: #c58a4b;
-        --border: rgba(197, 138, 75, 0.24);
-      }
+    html[data-theme="dark"] {
+      --bg: #120f0c;
+      --bg-card: #1c1712;
+      --bg-soft: #261f18;
+      --ink: #f5ede0;
+      --muted: #b19f8d;
+      --accent: #d49445;
+      --accent-2: #e7b56b;
+      --border: rgba(212, 148, 69, 0.22);
+      --danger: #e06c60;
+      --ok: #4cb980;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .chip-btn.active {
+      border-color: var(--accent);
+      color: var(--accent-2);
+    }
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .main.pdf-fullscreen {
+      padding: 8px;
+      overflow: hidden;
+    }
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+    .panel.active {
+      display: flex;
     }
     .card {
-      width: 100%;
-      max-width: 380px;
-      background: var(--card);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-    .badge {
-      width: 64px;
-      height: 64px;
       border-radius: 16px;
-      margin: 0 auto 16px;
-      background: rgba(140, 90, 43, 0.14);
+      padding: 14px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .between {
+      justify-content: space-between;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn.danger {
+      color: var(--danger);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    select, input[type="text"], input[type="number"], input[type="time"], textarea {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      line-height: 1.7;
+    }
+    .verse {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(212, 148, 69, 0.05);
+      border: 1px solid transparent;
+    }
+    .verse.speaking {
+      border-color: var(--accent);
+      background: rgba(212, 148, 69, 0.14);
+    }
+    .verse-num {
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-right: 6px;
+      font-size: 12px;
+    }
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .list-item + .list-item { margin-top: 8px; }
+    .pdf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      flex-shrink: 0;
+    }
+    .pdf-scroll-container {
+      flex: 1;
+      min-height: 360px;
+      overflow-y: auto;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y pinch-zoom;
+      overscroll-behavior: contain;
+      background: #1b1815;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .pdf-page-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+    .pdf-page-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
     }
-    h1 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    p {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-    .btn {
+    .pdf-page-card canvas {
       display: block;
-      width: 100%;
+    }
+    .pdf-page-label {
+      font-size: 11px;
+      color: #c8bba9;
+    }
+    .bottomnav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-btn {
       border: none;
-      border-radius: 12px;
-      padding: 13px 18px;
-      font-size: 15px;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
       font-weight: 600;
       cursor: pointer;
-      background: var(--accent);
-      color: #ffffff;
     }
-    .btn:active {
-      opacity: 0.88;
+    .nav-btn .ico { font-size: 16px; }
+    .nav-btn.active {
+      color: var(--accent-2);
     }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(212, 148, 69, 0.16);
+      color: var(--accent-2);
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge">📖</div>
-    <h1>Waiting for Connection</h1>
-    <p>
-      My Bible Buddy could not reach the server on this first load.
-      Once loaded with internet, your Bibles, devotionals, and classics are cached for offline reading.
-    </p>
-    <button class="btn" onclick="window.location.replace('https://mybiblebuddy.vercel.app/')">
-      Retry Connection
-    </button>
-  </main>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="netDot"></span>
+        <div>
+          <div class="brand-title">My Bible Buddy · Offline Vault</div>
+          <div class="brand-sub" id="netLabel">Works offline · KJV, Devotionals &amp; PDFs</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn hidden" id="stopVoiceTopBtn" onclick="stopAllSpeech()">Stop Voice</button>
+        <button class="chip-btn" id="awakeBtn" onclick="toggleKeepAwake()">Awake: Off</button>
+        <button class="chip-btn" onclick="toggleTheme()">Theme</button>
+        <button class="chip-btn primary" onclick="switchToOnline()">Online</button>
+      </div>
+    </header>
+
+    <main class="main" id="mainScroll">
+      <!-- 1. PDF READER TAB -->
+      <section id="tab-pdf" class="panel active">
+        <div class="card" id="pdfLibraryCard">
+          <div class="row between" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:15px;">Continuous PDF Reader</h2>
+              <p class="muted">Vertical page-to-page scrolling &amp; Read Aloud offline</p>
+            </div>
+            <button class="btn primary" onclick="triggerPdfPicker()">+ Open Phone PDF</button>
+          </div>
+          <input type="file" id="fallbackPdfInput" accept="application/pdf,.pdf" class="hidden" onchange="handleFallbackPdfFile(event)" />
+          <div id="savedBooksList" class="muted">Checking saved offline books...</div>
+        </div>
+
+        <div id="pdfViewerArea" class="hidden" style="display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+          <div class="pdf-toolbar">
+            <div class="row">
+              <button class="chip-btn" onclick="closePdfViewer()">Books</button>
+              <strong id="pdfActiveTitle" style="font-size:12px; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Document</strong>
+              <span class="badge" id="pdfPageBadge">0 / 0</span>
+            </div>
+            <div class="row">
+              <button class="chip-btn" onclick="changePdfZoom(-0.15)">-</button>
+              <span class="muted" id="pdfZoomLabel">100%</span>
+              <button class="chip-btn" onclick="changePdfZoom(0.15)">+</button>
+              <button class="chip-btn primary" id="pdfReadBtn" onclick="togglePdfReadAloud()">Read Page</button>
+            </div>
+          </div>
+          <div class="row" style="padding:0 2px;">
+            <span class="muted">Jump page:</span>
+            <input type="number" id="pdfJumpInput" min="1" value="1" style="width:72px; padding:4px 8px;" onchange="jumpToPdfPage(this.value)" />
+            <span class="muted" id="pdfStatusText">Scroll smoothly page to page</span>
+          </div>
+          <div id="pdfScrollContainer" class="pdf-scroll-container"></div>
+        </div>
+      </section>
+
+      <!-- 2. BIBLE TAB -->
+      <section id="tab-bible" class="panel">
+        <div class="card">
+          <div class="row" style="margin-bottom:8px;">
+            <select id="bibleBookSelect" style="flex:1; min-width:135px;" onchange="onSelectBibleBook()"></select>
+            <select id="bibleChapterSelect" style="width:92px;" onchange="loadBibleChapter()"></select>
+            <button class="btn primary" id="bibleReadBtn" onclick="toggleBibleReadAloud()">Listen</button>
+          </div>
+          <div class="row">
+            <input type="text" id="bibleSearchInput" placeholder="Filter verses in this chapter..." style="flex:1;" oninput="renderBibleVerses()" />
+            <button class="chip-btn" onclick="adjustFont(-1)">A-</button>
+            <button class="chip-btn" onclick="adjustFont(1)">A+</button>
+          </div>
+        </div>
+        <div class="card" id="bibleVersesCard">
+          <div id="bibleChapterHeading" style="font-weight:700; font-size:16px; margin-bottom:10px;">Loading KJV...</div>
+          <div id="bibleVerseList" class="verse-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. DEVOTIONAL TAB -->
+      <section id="tab-devotional" class="panel">
+        <div class="card">
+          <div class="row between" style="margin-bottom:8px;">
+            <div>
+              <h2 style="font-size:15px;">Daily Devotional</h2>
+              <p class="muted" id="devoDateLabel">Morning &amp; Evening</p>
+            </div>
+            <button class="btn primary" id="devoReadBtn" onclick="toggleDevotionalSpeech()">Listen</button>
+          </div>
+          <div class="row">
+            <button class="chip-btn active" id="devoMorningBtn" onclick="setDevoPeriod('morning')">Morning</button>
+            <button class="chip-btn" id="devoEveningBtn" onclick="setDevoPeriod('evening')">Evening</button>
+            <select id="devoDaySelect" style="flex:1;" onchange="renderDevotional()"></select>
+          </div>
+        </div>
+        <div class="card" id="devoBodyCard">
+          <div id="devoRef" class="badge" style="margin-bottom:6px;">Loading...</div>
+          <blockquote id="devoVerse" style="font-style:italic; color:var(--accent-2); margin-bottom:10px; line-height:1.5;"></blockquote>
+          <div id="devoText" style="line-height:1.7; white-space:pre-line;"></div>
+          <div id="devoPrayers" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- 4. NOTES TAB -->
+      <section id="tab-notes" class="panel">
+        <div class="card">
+          <h2 style="font-size:15px; margin-bottom:8px;">Offline Study &amp; Prayer Journal</h2>
+          <input type="text" id="noteTitleInput" placeholder="Note title or Scripture reference..." style="width:100%; margin-bottom:8px;" />
+          <textarea id="noteBodyInput" placeholder="Write prayers, revelation, or reading notes offline..."></textarea>
+          <div class="row between" style="margin-top:8px;">
+            <span class="muted">Saved directly to device storage</span>
+            <button class="btn primary" onclick="saveNewNote()">Save Note</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:14px; margin-bottom:8px;">Saved Offline Notes</h3>
+          <div id="notesList"></div>
+        </div>
+      </section>
+
+      <!-- 5. ALARMS TAB -->
+      <section id="tab-alarms" class="panel">
+        <div class="card">
+          <h2 style="font-size:15px; margin-bottom:4px;">Direct Android Reading Alarms</h2>
+          <p class="muted" style="margin-bottom:10px;">Works offline via Android AlarmManager</p>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="time" id="alarmTimeInput" value="06:00" />
+            <select id="alarmActionInput" style="flex:1;">
+              <option value="read-bible">Bible Reading</option>
+              <option value="listen-book">Listen to Book</option>
+              <option value="meditate">Sanctuary Meditation</option>
+            </select>
+          </div>
+          <div class="row">
+            <input type="text" id="alarmLabelInput" placeholder="Alarm label (e.g. Morning Word)" style="flex:1;" />
+            <button class="btn primary" onclick="addOfflineAlarm()">Add Alarm</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:14px; margin-bottom:8px;">Scheduled Alarms</h3>
+          <div id="alarmsList"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottomnav">
+      <button class="nav-btn active" data-tab="pdf" onclick="switchTab('pdf')"><span class="ico">📖</span><span>PDF Scroll</span></button>
+      <button class="nav-btn" data-tab="bible" onclick="switchTab('bible')"><span class="ico">✝️</span><span>KJV Bible</span></button>
+      <button class="nav-btn" data-tab="devotional" onclick="switchTab('devotional')"><span class="ico">🌅</span><span>Devotional</span></button>
+      <button class="nav-btn" data-tab="notes" onclick="switchTab('notes')"><span class="ico">📝</span><span>Notes</span></button>
+      <button class="nav-btn" data-tab="alarms" onclick="switchTab('alarms')"><span class="ico">⏰</span><span>Alarms</span></button>
+    </nav>
+  </div>
+
+  <script type="module">
+    const native = window.MyBibleBuddyNative || null;
+    const BASE_ASSET_URL = 'https://appassets.androidplatform.net/assets';
+    let pdfjsLib = null;
+
+    let state = {
+      theme: 'dark',
+      fontSize: 16,
+      keepAwake: false,
+      bibleBookOsis: 'JHN',
+      bibleChapter: 3,
+      devoPeriod: 'morning',
+      pdfPagePositions: {}
+    };
+
+    try {
+      const savedState = native && native.getOfflineStateJson ? JSON.parse(native.getOfflineStateJson() || '{}') : JSON.parse(localStorage.getItem('mbb_offline_state') || '{}');
+      state = Object.assign(state, savedState || {});
+    } catch (e) {}
+
+    function persistState() {
+      const json = JSON.stringify(state);
+      try { localStorage.setItem('mbb_offline_state', json); } catch (e) {}
+      if (native && native.saveOfflineStateJson) {
+        try { native.saveOfflineStateJson(json); } catch (e) {}
+      }
+    }
+
+    document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
+
+    function updateNetworkBadge() {
+      const online = native && native.isNetworkAvailable ? native.isNetworkAvailable() : navigator.onLine;
+      const dot = document.getElementById('netDot');
+      const label = document.getElementById('netLabel');
+      if (online) {
+        dot.style.background = 'var(--ok)';
+        label.textContent = 'Connection back — Offline Vault ready or tap Online';
+      } else {
+        dot.style.background = 'var(--accent)';
+        label.textContent = 'Offline mode · KJV, Devotionals & PDFs ready';
+      }
+    }
+    updateNetworkBadge();
+    setInterval(updateNetworkBadge, 5000);
+
+    window.toggleTheme = function() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      persistState();
+    };
+
+    window.toggleKeepAwake = function() {
+      state.keepAwake = !state.keepAwake;
+      document.getElementById('awakeBtn').textContent = 'Awake: ' + (state.keepAwake ? 'On' : 'Off');
+      document.getElementById('awakeBtn').classList.toggle('active', state.keepAwake);
+      if (native && native.setKeepScreenOn) native.setKeepScreenOn(state.keepAwake);
+      persistState();
+    };
+
+    window.switchToOnline = function() {
+      if (native && native.openOnlineApp) {
+        native.openOnlineApp();
+      } else {
+        window.location.href = 'https://mybiblebuddy.vercel.app/';
+      }
+    };
+
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabName)?.classList.add('active');
+      document.querySelector('.nav-btn[data-tab="' + tabName + '"]')?.classList.add('active');
+      document.getElementById('mainScroll').classList.toggle('pdf-fullscreen', tabName === 'pdf' && !document.getElementById('pdfViewerArea').classList.contains('hidden'));
+      if (tabName === 'bible' && !bibleIndexLoaded) initBibleTab();
+      if (tabName === 'devotional' && !devosLoaded) initDevotionalTab();
+      if (tabName === 'notes') renderNotes();
+      if (tabName === 'alarms') renderAlarms();
+      if (tabName === 'pdf') refreshSavedBooks();
+    };
+
+    // ==================== NATIVE TTS CONTROLLER ====================
+    let speechQueue = [];
+    let speechCursor = 0;
+    let speechMode = '';
+    let speechTitle = '';
+    let speechToken = 0;
+    let onSpeechCompleteHook = null;
+    let onSpeechItemHook = null;
+
+    function setStopVoiceUi(active) {
+      document.getElementById('stopVoiceTopBtn').classList.toggle('hidden', !active);
+      if (native && native.setBackgroundMediaState) {
+        native.setBackgroundMediaState(Boolean(active), speechTitle || 'Offline Reading', 'My Bible Buddy');
+      }
+    }
+
+    window.stopAllSpeech = function() {
+      speechToken++;
+      speechQueue = [];
+      speechCursor = 0;
+      speechMode = '';
+      onSpeechCompleteHook = null;
+      onSpeechItemHook = null;
+      document.querySelectorAll('.verse.speaking').forEach(el => el.classList.remove('speaking'));
+      if (native && native.stopTts) native.stopTts();
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      setStopVoiceUi(false);
+      document.getElementById('bibleReadBtn').textContent = 'Listen';
+      document.getElementById('devoReadBtn').textContent = 'Listen';
+      document.getElementById('pdfReadBtn').textContent = 'Read Page';
+    };
+
+    window.__mbbAppMediaCommand = function(cmd) {
+      if (cmd === 'pause' || cmd === 'stop') window.stopAllSpeech();
+    };
+
+    function speakList(items, mode, title, onItem, onDone) {
+      window.stopAllSpeech();
+      if (!items || items.length === 0) return;
+      speechQueue = items;
+      speechCursor = 0;
+      speechMode = mode;
+      speechTitle = title;
+      onSpeechItemHook = onItem || null;
+      onSpeechCompleteHook = onDone || null;
+      const token = speechToken;
+      setStopVoiceUi(true);
+
+      function nextItem() {
+        if (token !== speechToken) return;
+        if (speechCursor >= speechQueue.length) {
+          const doneCb = onSpeechCompleteHook;
+          window.stopAllSpeech();
+          if (doneCb) doneCb();
+          return;
+        }
+        const idx = speechCursor++;
+        const text = String(speechQueue[idx] || '').trim();
+        if (!text) {
+          nextItem();
+          return;
+        }
+        if (onSpeechItemHook) onSpeechItemHook(idx);
+
+        if (native && native.speakTts) {
+          const uttId = 'off_' + token + '_' + idx;
+          window.__mbbOnTtsEnd = function(id) {
+            if (id === uttId && token === speechToken) nextItem();
+          };
+          window.__mbbOnTtsError = function(id) {
+            if (id === uttId && token === speechToken) nextItem();
+          };
+          const ok = native.speakTts(text, 0.96, 1.0, 'en-US', uttId);
+          if (!ok) nextItem();
+        } else if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(text);
+          u.onend = () => { if (token === speechToken) nextItem(); };
+          u.onerror = () => { if (token === speechToken) nextItem(); };
+          window.speechSynthesis.speak(u);
+        }
+      }
+      nextItem();
+    }
+
+    // ==================== 1. CONTINUOUS PDF READER ====================
+    let activePdfDoc = null;
+    let activePdfId = '';
+    let activePdfScale = 1.0;
+    let activePdfPage = 1;
+    let activePdfTotal = 0;
+    let pdfPageObserver = null;
+    const pdfRenderedText = new Map();
+    const pdfCardRegistry = new Map();
+
+    async function ensurePdfJs() {
+      if (pdfjsLib) return pdfjsLib;
+      const mod = await import(BASE_ASSET_URL + '/offline-pdfjs/pdf.min.mjs');
+      mod.GlobalWorkerOptions.workerSrc = BASE_ASSET_URL + '/offline-pdfjs/pdf.worker.min.mjs';
+      pdfjsLib = mod;
+      return pdfjsLib;
+    }
+
+    window.triggerPdfPicker = function() {
+      if (native && native.pickLocalPdf) {
+        native.pickLocalPdf();
+      } else {
+        document.getElementById('fallbackPdfInput').click();
+      }
+    };
+
+    window.handleFallbackPdfFile = async function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      await openPdfFromSource({ id: 'local_' + file.name, title: file.name.replace(/\.pdf$/i, ''), arrayBuffer: buf });
+    };
+
+    window.refreshSavedBooks = function() {
+      const container = document.getElementById('savedBooksList');
+      if (!native || !native.listOfflineBooksJson) {
+        container.textContent = 'Tap "+ Open Phone PDF" above to open any PDF file on your device.';
+        return;
+      }
+      let books = [];
+      try { books = JSON.parse(native.listOfflineBooksJson() || '[]'); } catch (e) {}
+      if (!books.length) {
+        container.innerHTML = '<div class="muted">No saved Shelf books yet. Tap <strong>+ Open Phone PDF</strong> to read any PDF offline, or tap <strong>Save to Shelf</strong> inside online mode.</div>';
+        return;
+      }
+      container.innerHTML = '';
+      books.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        const mb = b.sizeBytes ? (b.sizeBytes / (1024 * 1024)).toFixed(1) + ' MB' : '';
+        div.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:700; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(b.title || b.id)}</div>
+            <div class="muted">${escapeHtml(b.author || '')} ${mb ? '· ' + mb : ''}</div>
+          </div>
+          <div class="row" style="flex-shrink:0;">
+            <button class="chip-btn primary">Read</button>
+            <button class="chip-btn danger">Del</button>
+          </div>
+        `;
+        div.querySelector('.primary').onclick = () => openNativeStoredBook(b.id, b.title || b.id);
+        div.querySelector('.danger').onclick = () => {
+          native.deleteOfflineBook(b.id);
+          refreshSavedBooks();
+        };
+        container.appendChild(div);
+      });
+    };
+
+    async function openNativeStoredBook(bookId, title) {
+      const url = 'https://appassets.androidplatform.net/offline-books/' + encodeURIComponent(bookId) + '.pdf';
+      await openPdfFromSource({ id: bookId, title: title || bookId, url });
+    }
+
+    window.__mbbOpenOfflinePdf = function(bookId) {
+      window.switchTab('pdf');
+      let title = bookId;
+      try {
+        const list = JSON.parse(native?.listOfflineBooksJson?.() || '[]');
+        const found = list.find(x => x.id === bookId);
+        if (found && found.title) title = found.title;
+      } catch (e) {}
+      openNativeStoredBook(bookId, title);
+    };
+
+    window.closePdfViewer = function() {
+      window.stopAllSpeech();
+      document.getElementById('pdfViewerArea').classList.add('hidden');
+      document.getElementById('pdfLibraryCard').classList.remove('hidden');
+      document.getElementById('mainScroll').classList.remove('pdf-fullscreen');
+      if (pdfPageObserver) { pdfPageObserver.disconnect(); pdfPageObserver = null; }
+      document.getElementById('pdfScrollContainer').innerHTML = '';
+      activePdfDoc = null;
+      refreshSavedBooks();
+    };
+
+    async function openPdfFromSource(src) {
+      document.getElementById('pdfLibraryCard').classList.add('hidden');
+      const area = document.getElementById('pdfViewerArea');
+      area.classList.remove('hidden');
+      document.getElementById('mainScroll').classList.add('pdf-fullscreen');
+      document.getElementById('pdfActiveTitle').textContent = src.title || 'PDF Book';
+      document.getElementById('pdfStatusText').textContent = 'Opening PDF...';
+
+      const pdfjs = await ensurePdfJs();
+      let data = src.arrayBuffer;
+      if (!data && src.url) {
+        const res = await fetch(src.url);
+        if (!res.ok) {
+          document.getElementById('pdfStatusText').textContent = 'Could not load PDF file.';
+          return;
+        }
+        data = await res.arrayBuffer();
+      }
+      const doc = await pdfjs.getDocument({ data }).promise;
+      activePdfDoc = doc;
+      activePdfId = src.id || 'doc';
+      activePdfTotal = doc.numPages;
+      const savedPage = Math.max(1, Math.min(doc.numPages, Number(state.pdfPagePositions[activePdfId] || 1)));
+      activePdfPage = savedPage;
+      document.getElementById('pdfJumpInput').max = String(doc.numPages);
+      document.getElementById('pdfJumpInput').value = String(savedPage);
+      document.getElementById('pdfPageBadge').textContent = savedPage + ' / ' + doc.numPages;
+      document.getElementById('pdfStatusText').textContent = 'Continuous vertical scroll ready';
+
+      await buildPdfScrollPages(savedPage);
+    }
+
+    async function buildPdfScrollPages(initialJumpPage) {
+      const container = document.getElementById('pdfScrollContainer');
+      container.innerHTML = '';
+      pdfRenderedText.clear();
+      pdfCardRegistry.clear();
+      if (pdfPageObserver) { pdfPageObserver.disconnect(); }
+
+      const firstPage = await activePdfDoc.getPage(1);
+      const baseVp = firstPage.getViewport({ scale: 1 });
+      const availW = Math.max(260, container.clientWidth - 20);
+      const fitScale = availW / Math.max(1, baseVp.width);
+      const effectiveScale = fitScale * activePdfScale;
+      const defaultW = Math.floor(baseVp.width * effectiveScale);
+      const defaultH = Math.floor(baseVp.height * effectiveScale);
+      document.getElementById('pdfZoomLabel').textContent = Math.round(activePdfScale * 100) + '%';
+
+      const renderedSet = new Set();
+      const renderingSet = new Set();
+
+      async function renderPageCard(pageNum, card) {
+        if (!activePdfDoc || renderedSet.has(pageNum) || renderingSet.has(pageNum)) return;
+        renderingSet.add(pageNum);
+        try {
+          const page = await activePdfDoc.getPage(pageNum);
+          const unscaled = page.getViewport({ scale: 1 });
+          const pageFit = availW / Math.max(1, unscaled.width);
+          const vp = page.getViewport({ scale: pageFit * activePdfScale });
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+          const w = Math.floor(vp.width);
+          const h = Math.floor(vp.height);
+          card.style.width = w + 'px';
+          card.style.height = h + 'px';
+
+          let canvas = card.querySelector('canvas');
+          if (!canvas) {
+            canvas = document.createElement('canvas');
+            card.innerHTML = '';
+            card.appendChild(canvas);
+          }
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          canvas.style.width = w + 'px';
+          canvas.style.height = h + 'px';
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+          const tc = await page.getTextContent();
+          const joined = tc.items.map(it => (it.str || '').trim()).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+          const paras = joined ? joined.split(/(?<=[.!?])\s+/).filter(Boolean) : [];
+          pdfRenderedText.set(pageNum, paras);
+          renderedSet.add(pageNum);
+        } catch (err) {
+          card.innerHTML = '<div class="muted" style="padding:16px;">Could not render page ' + pageNum + '</div>';
+        } finally {
+          renderingSet.delete(pageNum);
+        }
+      }
+
+      pdfPageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const pNum = Number(entry.target.getAttribute('data-page-number'));
+          const card = entry.target.querySelector('.pdf-page-card');
+          if (entry.isIntersecting) {
+            renderPageCard(pNum, card);
+          } else {
+            // Reclaim offscreen GPU memory when very far from viewport
+            const c = card && card.querySelector('canvas');
+            if (c && Math.abs(pNum - activePdfPage) > 8) {
+              c.width = 0;
+              c.height = 0;
+              renderedSet.delete(pNum);
+            }
+          }
+        });
+      }, { root: container, rootMargin: '900px 0px', threshold: 0 });
+
+      for (let i = 1; i <= activePdfTotal; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'pdf-page-wrap';
+        wrap.setAttribute('data-page-number', String(i));
+
+        const card = document.createElement('div');
+        card.className = 'pdf-page-card';
+        card.style.width = defaultW + 'px';
+        card.style.height = defaultH + 'px';
+        card.innerHTML = '<span style="color:#666; font-size:12px;">Page ' + i + '</span>';
+
+        const lbl = document.createElement('div');
+        lbl.className = 'pdf-page-label';
+        lbl.textContent = 'Page ' + i + ' of ' + activePdfTotal;
+
+        wrap.appendChild(card);
+        wrap.appendChild(lbl);
+        container.appendChild(wrap);
+        pdfCardRegistry.set(i, wrap);
+        pdfPageObserver.observe(wrap);
+      }
+
+      container.onscroll = function() {
+        const rect = container.getBoundingClientRect();
+        const midY = rect.top + rect.height * 0.35;
+        let best = activePdfPage;
+        let bestDist = Infinity;
+        pdfCardRegistry.forEach((node, pNum) => {
+          const r = node.getBoundingClientRect();
+          const d = (r.top <= midY && r.bottom >= midY) ? 0 : Math.min(Math.abs(r.top - midY), Math.abs(r.bottom - midY));
+          if (d < bestDist) { bestDist = d; best = pNum; }
+        });
+        if (best !== activePdfPage) {
+          activePdfPage = best;
+          document.getElementById('pdfPageBadge').textContent = best + ' / ' + activePdfTotal;
+          document.getElementById('pdfJumpInput').value = String(best);
+          state.pdfPagePositions[activePdfId] = best;
+          persistState();
+        }
+      };
+
+      if (initialJumpPage > 1) {
+        setTimeout(() => window.jumpToPdfPage(initialJumpPage), 120);
+      }
+    }
+
+    window.jumpToPdfPage = function(val) {
+      const target = Math.max(1, Math.min(activePdfTotal, Number(val) || 1));
+      const wrap = pdfCardRegistry.get(target);
+      if (wrap) {
+        wrap.scrollIntoView({ behavior: 'auto', block: 'start' });
+        activePdfPage = target;
+        document.getElementById('pdfPageBadge').textContent = target + ' / ' + activePdfTotal;
+        state.pdfPagePositions[activePdfId] = target;
+        persistState();
+      }
+    };
+
+    window.changePdfZoom = function(delta) {
+      activePdfScale = Math.max(0.6, Math.min(2.2, Number((activePdfScale + delta).toFixed(2))));
+      if (activePdfDoc) buildPdfScrollPages(activePdfPage);
+    };
+
+    window.togglePdfReadAloud = async function() {
+      if (speechMode === 'pdf') {
+        window.stopAllSpeech();
+        return;
+      }
+      if (!activePdfDoc) return;
+      async function readFromPage(pageNum) {
+        let paras = pdfRenderedText.get(pageNum);
+        if (!paras) {
+          const p = await activePdfDoc.getPage(pageNum);
+          const tc = await p.getTextContent();
+          const joined = tc.items.map(it => (it.str || '').trim()).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+          paras = joined ? joined.split(/(?<=[.!?])\s+/).filter(Boolean) : [];
+          pdfRenderedText.set(pageNum, paras);
+        }
+        if (paras.length === 0 && pageNum < activePdfTotal) {
+          window.jumpToPdfPage(pageNum + 1);
+          return readFromPage(pageNum + 1);
+        }
+        if (paras.length === 0) return;
+        document.getElementById('pdfReadBtn').textContent = 'Stop Voice';
+        speakList(
+          paras,
+          'pdf',
+          (document.getElementById('pdfActiveTitle').textContent || 'PDF') + ' · Page ' + pageNum,
+          null,
+          () => {
+            if (pageNum < activePdfTotal) {
+              window.jumpToPdfPage(pageNum + 1);
+              readFromPage(pageNum + 1);
+            }
+          }
+        );
+      }
+      await readFromPage(activePdfPage);
+    };
+
+    // ==================== 2. OFFLINE KJV BIBLE ====================
+    let bibleIndexLoaded = false;
+    let bibleBooksMeta = [];
+    let currentBookJson = null;
+
+    async function initBibleTab() {
+      bibleIndexLoaded = true;
+      const res = await fetch(BASE_ASSET_URL + '/bible/index.json');
+      const data = await res.json();
+      bibleBooksMeta = data.books || [];
+      const sel = document.getElementById('bibleBookSelect');
+      sel.innerHTML = '';
+      bibleBooksMeta.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b.osis;
+        opt.textContent = b.name + ' (' + b.chapters + ')';
+        if (b.osis === state.bibleBookOsis) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      await window.onSelectBibleBook(true);
+    }
+
+    window.onSelectBibleBook = async function(preserveChapter) {
+      const osis = document.getElementById('bibleBookSelect').value || 'GEN';
+      state.bibleBookOsis = osis;
+      const meta = bibleBooksMeta.find(b => b.osis === osis) || { chapters: 1, name: osis };
+      const chSel = document.getElementById('bibleChapterSelect');
+      chSel.innerHTML = '';
+      const count = meta.chapters || 1;
+      for (let c = 1; c <= count; c++) {
+        const opt = document.createElement('option');
+        opt.value = String(c);
+        opt.textContent = 'Ch ' + c;
+        chSel.appendChild(opt);
+      }
+      const targetCh = preserveChapter ? Math.max(1, Math.min(count, state.bibleChapter || 1)) : 1;
+      chSel.value = String(targetCh);
+      const res = await fetch(BASE_ASSET_URL + '/bible/kjv/' + osis + '.json');
+      currentBookJson = await res.json();
+      window.loadBibleChapter();
+    };
+
+    window.loadBibleChapter = function() {
+      const ch = Number(document.getElementById('bibleChapterSelect').value) || 1;
+      state.bibleChapter = ch;
+      persistState();
+      renderBibleVerses();
+    };
+
+    window.adjustFont = function(delta) {
+      state.fontSize = Math.max(13, Math.min(24, state.fontSize + delta));
+      persistState();
+      renderBibleVerses();
+    };
+
+    window.renderBibleVerses = function() {
+      if (!currentBookJson) return;
+      const ch = String(state.bibleChapter);
+      const verses = (currentBookJson.chapters && currentBookJson.chapters[ch]) || [];
+      const q = (document.getElementById('bibleSearchInput').value || '').trim().toLowerCase();
+      document.getElementById('bibleChapterHeading').textContent = (currentBookJson.bookName || state.bibleBookOsis) + ' ' + ch + ' (KJV)';
+      const list = document.getElementById('bibleVerseList');
+      list.style.fontSize = state.fontSize + 'px';
+      list.innerHTML = '';
+      const filtered = q ? verses.filter(v => (v.text || '').toLowerCase().includes(q)) : verses;
+      filtered.forEach((v, idx) => {
+        const div = document.createElement('div');
+        div.className = 'verse';
+        div.setAttribute('data-verse-idx', String(idx));
+        div.innerHTML = `<span class="verse-num">${v.verse}</span><span>${escapeHtml(v.text)}</span>`;
+        list.appendChild(div);
+      });
+    };
+
+    window.toggleBibleReadAloud = function() {
+      if (speechMode === 'bible') {
+        window.stopAllSpeech();
+        return;
+      }
+      if (!currentBookJson) return;
+      const ch = String(state.bibleChapter);
+      const verses = (currentBookJson.chapters && currentBookJson.chapters[ch]) || [];
+      const lines = verses.map(v => v.text);
+      document.getElementById('bibleReadBtn').textContent = 'Stop';
+      speakList(
+        lines,
+        'bible',
+        (currentBookJson.bookName || state.bibleBookOsis) + ' ' + ch + ' (KJV)',
+        (idx) => {
+          document.querySelectorAll('#bibleVerseList .verse').forEach(el => el.classList.remove('speaking'));
+          const active = document.querySelector('#bibleVerseList .verse[data-verse-idx="' + idx + '"]');
+          if (active) {
+            active.classList.add('speaking');
+            active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      );
+    };
+
+    // ==================== 3. OFFLINE DEVOTIONAL ====================
+    let devosLoaded = false;
+    let devosList = [];
+
+    async function initDevotionalTab() {
+      devosLoaded = true;
+      const res = await fetch(BASE_ASSET_URL + '/devotionals/morning-and-evening.json');
+      devosList = await res.json();
+      const sel = document.getElementById('devoDaySelect');
+      sel.innerHTML = '';
+      const now = new Date();
+      const todayId = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      devosList.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = d.dateString;
+        if (d.id === todayId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      renderDevotional();
+    }
+
+    window.setDevoPeriod = function(period) {
+      state.devoPeriod = period;
+      document.getElementById('devoMorningBtn').classList.toggle('active', period === 'morning');
+      document.getElementById('devoEveningBtn').classList.toggle('active', period === 'evening');
+      renderDevotional();
+    };
+
+    window.renderDevotional = function() {
+      const id = document.getElementById('devoDaySelect').value;
+      const item = devosList.find(d => d.id === id) || devosList[0];
+      if (!item) return;
+      const entry = item[state.devoPeriod] || item.morning;
+      document.getElementById('devoDateLabel').textContent = item.dateString + ' · ' + (state.devoPeriod === 'evening' ? 'Evening' : 'Morning');
+      document.getElementById('devoRef').textContent = entry.reference || '';
+      document.getElementById('devoVerse').textContent = entry.verse ? '“' + entry.verse + '”' : '';
+      document.getElementById('devoText').textContent = entry.text || '';
+      const prDiv = document.getElementById('devoPrayers');
+      if (Array.isArray(entry.prayerBurdens) && entry.prayerBurdens.length) {
+        prDiv.innerHTML = '<strong style="font-size:13px;">Prayer Burdens:</strong><ul style="margin:6px 0 0 18px; line-height:1.55; color:var(--muted); font-size:13px;">' +
+          entry.prayerBurdens.map(p => '<li>' + escapeHtml(p) + '</li>').join('') + '</ul>';
+      } else {
+        prDiv.innerHTML = '';
+      }
+    };
+
+    window.toggleDevotionalSpeech = function() {
+      if (speechMode === 'devo') {
+        window.stopAllSpeech();
+        return;
+      }
+      const ref = document.getElementById('devoRef').textContent;
+      const verse = document.getElementById('devoVerse').textContent;
+      const text = document.getElementById('devoText').textContent;
+      const chunks = [ref + '. ' + verse].concat(text.split(/\n+/).filter(Boolean));
+      document.getElementById('devoReadBtn').textContent = 'Stop';
+      speakList(chunks, 'devo', 'Daily Devotional · ' + ref);
+    };
+
+    // ==================== 4. OFFLINE NOTES ====================
+    function loadNotesArray() {
+      try {
+        const raw = native && native.getOfflineNotesJson ? native.getOfflineNotesJson() : localStorage.getItem('mbb_offline_notes');
+        return JSON.parse(raw || '[]');
+      } catch (e) { return []; }
+    }
+    function writeNotesArray(arr) {
+      const json = JSON.stringify(arr);
+      try { localStorage.setItem('mbb_offline_notes', json); } catch (e) {}
+      if (native && native.saveOfflineNotesJson) native.saveOfflineNotesJson(json);
+    }
+    window.saveNewNote = function() {
+      const title = document.getElementById('noteTitleInput').value.trim();
+      const body = document.getElementById('noteBodyInput').value.trim();
+      if (!title && !body) return;
+      const notes = loadNotesArray();
+      notes.unshift({ id: 'n_' + Date.now(), title: title || 'Prayer & Study Note', body, createdAt: Date.now() });
+      writeNotesArray(notes);
+      document.getElementById('noteTitleInput').value = '';
+      document.getElementById('noteBodyInput').value = '';
+      renderNotes();
+    };
+    window.renderNotes = function() {
+      const list = document.getElementById('notesList');
+      const notes = loadNotesArray();
+      if (!notes.length) {
+        list.innerHTML = '<div class="muted">No offline notes yet.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      notes.forEach((n, idx) => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.style.alignItems = 'flex-start';
+        div.innerHTML = `
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:700; font-size:13px;">${escapeHtml(n.title)}</div>
+            <div class="muted" style="white-space:pre-wrap; margin-top:4px;">${escapeHtml(n.body)}</div>
+          </div>
+          <button class="chip-btn danger">Delete</button>
+        `;
+        div.querySelector('button').onclick = () => {
+          notes.splice(idx, 1);
+          writeNotesArray(notes);
+          renderNotes();
+        };
+        list.appendChild(div);
+      });
+    };
+
+    // ==================== 5. OFFLINE ALARMS ====================
+    function loadAlarmsArray() {
+      try {
+        const raw = native && native.getAlarmsJson ? native.getAlarmsJson() : localStorage.getItem('mbb_offline_alarms');
+        return JSON.parse(raw || '[]');
+      } catch (e) { return []; }
+    }
+    function syncAlarmsArray(arr) {
+      const json = JSON.stringify(arr);
+      try { localStorage.setItem('mbb_offline_alarms', json); } catch (e) {}
+      if (native && native.syncAlarmsJson) native.syncAlarmsJson(json);
+    }
+    window.addOfflineAlarm = function() {
+      const timeOfDay = document.getElementById('alarmTimeInput').value || '06:00';
+      const actionType = document.getElementById('alarmActionInput').value || 'read-bible';
+      const label = document.getElementById('alarmLabelInput').value.trim() || 'Daily Spiritual Walk';
+      const list = loadAlarmsArray();
+      list.push({
+        id: 'alm_' + Date.now(),
+        label,
+        timeOfDay,
+        daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
+        enabled: true,
+        actionType,
+        soundId: 'chime'
+      });
+      syncAlarmsArray(list);
+      document.getElementById('alarmLabelInput').value = '';
+      renderAlarms();
+    };
+    window.renderAlarms = function() {
+      const container = document.getElementById('alarmsList');
+      const alarms = loadAlarmsArray();
+      if (!alarms.length) {
+        container.innerHTML = '<div class="muted">No scheduled alarms yet. Add one above.</div>';
+        return;
+      }
+      container.innerHTML = '';
+      alarms.forEach((a, idx) => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:700; font-size:14px;">${escapeHtml(a.timeOfDay)} · ${escapeHtml(a.label || 'Alarm')}</div>
+            <div class="muted">${escapeHtml(a.actionType || 'read-bible')}</div>
+          </div>
+          <div class="row">
+            <button class="chip-btn ${a.enabled ? 'primary' : ''}">${a.enabled ? 'On' : 'Off'}</button>
+            <button class="chip-btn danger">Del</button>
+          </div>
+        `;
+        const btns = div.querySelectorAll('button');
+        btns[0].onclick = () => {
+          alarms[idx].enabled = !alarms[idx].enabled;
+          syncAlarmsArray(alarms);
+          renderAlarms();
+        };
+        btns[1].onclick = () => {
+          alarms.splice(idx, 1);
+          syncAlarmsArray(alarms);
+          renderAlarms();
+        };
+        container.appendChild(div);
+      });
+    };
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // Boot: open requested tab/PDF if launched from picker or Android file handler
+    const params = new URLSearchParams(window.location.search);
+    const reqTab = params.get('tab');
+    const openBookId = params.get('open');
+    refreshSavedBooks();
+    if (reqTab && ['pdf', 'bible', 'devotional', 'notes', 'alarms'].includes(reqTab)) {
+      window.switchTab(reqTab);
+    }
+    if (openBookId) {
+      window.__mbbOpenOfflinePdf(openBookId);
+    }
+  </script>
 </body>
 </html>

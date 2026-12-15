@@ -17,6 +17,7 @@ import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
@@ -24,9 +25,13 @@ import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewAssetLoader
+import java.io.FileInputStream
+import java.net.URLEncoder
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -55,7 +60,10 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val BASE_URL = "https://mybiblebuddy.vercel.app"
-        private const val OFFLINE_ASSET_URL = "file:///android_asset/offline.html"
+        private const val OFFLINE_HOST = "appassets.androidplatform.net"
+        private const val OFFLINE_ASSET_URL = "https://$OFFLINE_HOST/assets/offline.html"
+        const val ACTION_OPEN_OFFLINE = "com.mybiblebuddy.app.OPEN_OFFLINE"
+        const val ACTION_PICK_OFFLINE_PDF = "com.mybiblebuddy.app.PICK_OFFLINE_PDF"
     }
 
     private lateinit var rootContainer: FrameLayout
@@ -63,12 +71,25 @@ class MainActivity : AppCompatActivity() {
     private lateinit var splashOverlay: LinearLayout
     private lateinit var splashProgress: ProgressBar
     private lateinit var nativeMediaBridge: NativeMediaBridge
+    private lateinit var assetLoader: WebViewAssetLoader
 
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
     private var pendingWebPermissionRequest: PermissionRequest? = null
     private var splashHidden = false
     private var micPermissionRequestedFromJs = false
     private var notifPermissionRequestedFromJs = false
+
+    private val pdfPickerLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            val meta = OfflineStorageManager.importUriAsOfflineBook(this, uri)
+            if (meta != null) {
+                val bookId = meta.optString("id")
+                openOfflinePdfInSanctuary(bookId)
+            }
+        }
+    }
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -114,6 +135,37 @@ class MainActivity : AppCompatActivity() {
         AlarmScheduler.ensureNotificationChannel(this)
         nativeMediaBridge = NativeMediaBridge(this) {
             if (::webView.isInitialized) webView else null
+        }
+
+        val assetsHandler = WebViewAssetLoader.AssetsPathHandler(this)
+        assetLoader = WebViewAssetLoader.Builder()
+            .setDomain(OFFLINE_HOST)
+            .addPathHandler("/assets/") { path ->
+                val resp = assetsHandler.handle(path)
+                if (resp != null && path.endsWith(".mjs", ignoreCase = true)) {
+                    WebResourceResponse("application/javascript", "UTF-8", resp.data)
+                } else {
+                    resp
+                }
+            }
+            .addPathHandler("/offline-books/") { path ->
+                val file = OfflineStorageManager.getBookFile(this, path)
+                if (file != null) {
+                    try {
+                        WebResourceResponse("application/pdf", null, FileInputStream(file))
+                    } catch (_: Exception) {
+                        null
+                    }
+                } else {
+                    null
+                }
+            }
+            .build()
+
+        MediaCommandReceiver.setCommandListener { cmd ->
+            if (cmd.isNotBlank()) {
+                runJs("window.__mbbDispatchMediaCommand && window.__mbbDispatchMediaCommand(${org.json.JSONObject.quote(cmd)});")
+            }
         }
 
         val isDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -214,18 +266,35 @@ class MainActivity : AppCompatActivity() {
         configureWebView()
         setupBackNavigation()
 
+        val incomingPdfUri = extractPdfUriFromIntent(intent)
+        val launchAction = intent?.action
         val targetRoute = intent?.getStringExtra(AlarmScheduler.EXTRA_ALARM_ROUTE)
-        val initialUrl = if (!targetRoute.isNullOrBlank() && targetRoute.startsWith("/")) {
-            "$BASE_URL$targetRoute"
-        } else {
-            "$BASE_URL/"
+        val initialUrl = when {
+            incomingPdfUri != null -> {
+                val meta = OfflineStorageManager.importUriAsOfflineBook(this, incomingPdfUri)
+                if (meta != null) {
+                    "$OFFLINE_ASSET_URL?tab=pdf&open=${URLEncoder.encode(meta.optString("id"), "UTF-8")}"
+                } else {
+                    OFFLINE_ASSET_URL
+                }
+            }
+            launchAction == ACTION_OPEN_OFFLINE || launchAction == ACTION_PICK_OFFLINE_PDF -> OFFLINE_ASSET_URL
+            !isOnline() -> OFFLINE_ASSET_URL
+            !targetRoute.isNullOrBlank() && targetRoute.startsWith("/") -> "$BASE_URL$targetRoute"
+            else -> "$BASE_URL/"
         }
 
-        if (savedInstanceState != null && targetRoute.isNullOrBlank()) {
+        if (savedInstanceState != null && targetRoute.isNullOrBlank() && incomingPdfUri == null && launchAction != ACTION_OPEN_OFFLINE && launchAction != ACTION_PICK_OFFLINE_PDF) {
             webView.restoreState(savedInstanceState)
             hideSplash()
         } else {
             webView.loadUrl(initialUrl)
+        }
+
+        if (launchAction == ACTION_PICK_OFFLINE_PDF) {
+            rootContainer.postDelayed({
+                try { pdfPickerLauncher.launch(arrayOf("application/pdf")) } catch (_: Exception) {}
+            }, 350L)
         }
 
         // Request Microphone and Notification permissions cleanly on first run
@@ -237,6 +306,23 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        val incomingPdfUri = extractPdfUriFromIntent(intent)
+        if (incomingPdfUri != null) {
+            val meta = OfflineStorageManager.importUriAsOfflineBook(this, incomingPdfUri)
+            if (meta != null) {
+                openOfflinePdfInSanctuary(meta.optString("id"))
+            }
+            return
+        }
+        if (intent.action == ACTION_OPEN_OFFLINE) {
+            webView.loadUrl(OFFLINE_ASSET_URL)
+            return
+        }
+        if (intent.action == ACTION_PICK_OFFLINE_PDF) {
+            webView.loadUrl(OFFLINE_ASSET_URL)
+            try { pdfPickerLauncher.launch(arrayOf("application/pdf")) } catch (_: Exception) {}
+            return
+        }
         if (intent.action == BackgroundMediaService.ACTION_BRIDGE_COMMAND) {
             val cmd = intent.getStringExtra(BackgroundMediaService.EXTRA_COMMAND) ?: ""
             if (cmd.isNotBlank()) {
@@ -246,7 +332,33 @@ class MainActivity : AppCompatActivity() {
         }
         val targetRoute = intent.getStringExtra(AlarmScheduler.EXTRA_ALARM_ROUTE)
         if (!targetRoute.isNullOrBlank() && targetRoute.startsWith("/")) {
-            webView.loadUrl("$BASE_URL$targetRoute")
+            val destination = if (isOnline()) "$BASE_URL$targetRoute" else OFFLINE_ASSET_URL
+            webView.loadUrl(destination)
+        }
+    }
+
+    private fun extractPdfUriFromIntent(intent: Intent?): Uri? {
+        if (intent == null) return null
+        if (intent.action == Intent.ACTION_VIEW && intent.data != null) {
+            val type = intent.type?.lowercase() ?: ""
+            val dataStr = intent.data?.toString()?.lowercase() ?: ""
+            if (type.contains("pdf") || dataStr.endsWith(".pdf")) {
+                return intent.data
+            }
+        }
+        return null
+    }
+
+    private fun openOfflinePdfInSanctuary(bookId: String) {
+        val encoded = URLEncoder.encode(bookId, "UTF-8")
+        val targetUrl = "$OFFLINE_ASSET_URL?tab=pdf&open=$encoded"
+        webView.post {
+            val cur = webView.url ?: ""
+            if (cur.startsWith(OFFLINE_ASSET_URL)) {
+                runJs("window.__mbbOpenOfflinePdf && window.__mbbOpenOfflinePdf(${org.json.JSONObject.quote(bookId)});")
+            } else {
+                webView.loadUrl(targetUrl)
+            }
         }
     }
 
@@ -308,6 +420,17 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(AndroidAppBridge(), "MyBibleBuddyNative")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? {
+                val url = request?.url ?: return null
+                if (url.host.equals(OFFLINE_HOST, ignoreCase = true)) {
+                    return assetLoader.shouldInterceptRequest(url)
+                }
+                return null
+            }
+
             override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
                 super.onPageStarted(view, url, favicon)
                 injectNativeBridgePolyfills()
@@ -347,7 +470,7 @@ class MainActivity : AppCompatActivity() {
                 if (request?.isForMainFrame == true) {
                     hideSplash()
                     val current = request.url?.toString() ?: ""
-                    if (!current.startsWith("file:///android_asset/")) {
+                    if (!current.startsWith("https://$OFFLINE_HOST/") && !current.startsWith("file:///android_asset/")) {
                         view?.loadUrl(OFFLINE_ASSET_URL)
                     }
                 }
@@ -900,6 +1023,97 @@ class MainActivity : AppCompatActivity() {
         fun setBackgroundMediaState(isPlaying: Boolean, title: String, artist: String) {
             BackgroundMediaService.updateState(this@MainActivity, isPlaying, title, artist)
         }
+
+        @JavascriptInterface
+        fun isNetworkAvailable(): Boolean = isOnline()
+
+        @JavascriptInterface
+        fun openOfflineSanctuary() {
+            webView.post { webView.loadUrl(OFFLINE_ASSET_URL) }
+        }
+
+        @JavascriptInterface
+        fun openOnlineApp() {
+            webView.post {
+                webView.settings.cacheMode = if (isOnline()) {
+                    WebSettings.LOAD_DEFAULT
+                } else {
+                    WebSettings.LOAD_CACHE_ELSE_NETWORK
+                }
+                webView.loadUrl("$BASE_URL/")
+            }
+        }
+
+        @JavascriptInterface
+        fun setKeepScreenOn(enabled: Boolean) {
+            runOnUiThread {
+                if (enabled) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun pickLocalPdf() {
+            runOnUiThread {
+                try {
+                    pdfPickerLauncher.launch(arrayOf("application/pdf"))
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun beginOfflineBookSave(bookId: String, title: String, author: String): Boolean {
+            return OfflineStorageManager.beginBookSave(this@MainActivity, bookId, title, author)
+        }
+
+        @JavascriptInterface
+        fun appendOfflineBookChunk(bookId: String, base64Chunk: String): Boolean {
+            return OfflineStorageManager.appendBookChunk(this@MainActivity, bookId, base64Chunk)
+        }
+
+        @JavascriptInterface
+        fun finishOfflineBookSave(bookId: String): Boolean {
+            return OfflineStorageManager.finishBookSave(this@MainActivity, bookId)
+        }
+
+        @JavascriptInterface
+        fun deleteOfflineBook(bookId: String) {
+            OfflineStorageManager.deleteBook(this@MainActivity, bookId)
+        }
+
+        @JavascriptInterface
+        fun listOfflineBooksJson(): String {
+            return OfflineStorageManager.listBooksJson(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun getOfflineNotesJson(): String {
+            return OfflineStorageManager.getNotesJson(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun saveOfflineNotesJson(json: String) {
+            OfflineStorageManager.saveNotesJson(this@MainActivity, json)
+        }
+
+        @JavascriptInterface
+        fun getOfflineStateJson(): String {
+            return OfflineStorageManager.getStateJson(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun saveOfflineStateJson(json: String) {
+            OfflineStorageManager.saveStateJson(this@MainActivity, json)
+        }
+
+        @JavascriptInterface
+        fun getAlarmsJson(): String {
+            return AlarmScheduler.getAlarmsJson(this@MainActivity)
+        }
     }
 
     private fun checkAndPromptExactAlarmIfNeeded() {
@@ -950,7 +1164,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun isInternalHost(host: String): Boolean {
-        return host == "mybiblebuddy.vercel.app" ||
+        return host == OFFLINE_HOST ||
+            host == "mybiblebuddy.vercel.app" ||
             host.endsWith(".supabase.co") ||
             host == "accounts.google.com" ||
             host.endsWith(".google.com") ||
@@ -998,6 +1213,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        MediaCommandReceiver.setCommandListener(null)
         BackgroundMediaService.updateState(this, false, "", "")
         fileUploadCallback?.onReceiveValue(null)
         fileUploadCallback = null

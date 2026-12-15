@@ -7,6 +7,49 @@ export function getBookPdfUrl(book: Pick<Book, 'id' | 'pdfUrl'>): string {
   return book.pdfUrl || `${SUPABASE_STORAGE_BASE}/${book.id}.pdf`;
 }
 
+interface AndroidOfflineBookBridge {
+  beginOfflineBookSave?: (bookId: string, title: string, author: string) => boolean;
+  appendOfflineBookChunk?: (bookId: string, base64Chunk: string) => boolean;
+  finishOfflineBookSave?: (bookId: string) => boolean;
+  deleteOfflineBook?: (bookId: string) => void;
+}
+
+function getAndroidOfflineBridge(): AndroidOfflineBookBridge | null {
+  if (typeof window === 'undefined') return null;
+  const native = (window as unknown as { MyBibleBuddyNative?: AndroidOfflineBookBridge }).MyBibleBuddyNative;
+  return native && typeof native.beginOfflineBookSave === 'function' ? native : null;
+}
+
+/**
+ * Streams a downloaded PDF into native Android app storage in small base64 chunks
+ * so saved Shelf books open inside the APK's Offline Continuous PDF Reader without internet.
+ */
+function mirrorPdfToAndroidNative(book: Book, arrayBuffer: ArrayBuffer): void {
+  const bridge = getAndroidOfflineBridge();
+  if (!bridge?.beginOfflineBookSave || !bridge.appendOfflineBookChunk || !bridge.finishOfflineBookSave) {
+    return;
+  }
+  try {
+    if (!bridge.beginOfflineBookSave(book.id, book.title || book.id, book.author || 'Christian Classics')) {
+      return;
+    }
+    const bytes = new Uint8Array(arrayBuffer);
+    // 48KB raw chunks (divisible by 3 so base64 padding never breaks mid-stream)
+    const CHUNK_SIZE = 49152;
+    for (let offset = 0; offset < bytes.length; offset += CHUNK_SIZE) {
+      const slice = bytes.subarray(offset, Math.min(bytes.length, offset + CHUNK_SIZE));
+      let binary = '';
+      for (let i = 0; i < slice.length; i += 8192) {
+        binary += String.fromCharCode(...slice.subarray(i, Math.min(slice.length, i + 8192)));
+      }
+      bridge.appendOfflineBookChunk(book.id, btoa(binary));
+    }
+    bridge.finishOfflineBookSave(book.id);
+  } catch (err) {
+    console.warn('Native Android offline mirror skipped:', err);
+  }
+}
+
 /**
  * Checks whether the full PDF binary is stored locally in Dexie IndexedDB.
  */
@@ -77,6 +120,7 @@ export async function downloadBookToShelf(
     };
 
     await db.bookFiles.put(blobRecord);
+    mirrorPdfToAndroidNative(book, arrayBuffer);
 
     // Mark as downloaded and inShelf in db.books
     await db.books.update(book.id, {
@@ -101,6 +145,7 @@ export async function downloadBookToShelf(
 export async function removeBookFromShelf(bookId: string): Promise<void> {
   try {
     await db.bookFiles.delete(bookId);
+    getAndroidOfflineBridge()?.deleteOfflineBook?.(bookId);
     await db.books.update(bookId, {
       inShelf: false,
       downloadedAt: undefined,

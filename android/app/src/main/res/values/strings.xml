@@ -2,4 +2,8 @@
 <resources>
     <string name="app_name">My Bible Buddy</string>
     <string name="app_tagline">Your Daily Spiritual Walk &amp; Christian Library</string>
+    <string name="shortcut_offline_short">Offline Vault</string>
+    <string name="shortcut_offline_long">Open Offline Bible, Devotionals &amp; Notes</string>
+    <string name="shortcut_pdf_short">Read Phone PDF</string>
+    <string name="shortcut_pdf_long">Open &amp; Scroll Any PDF Offline</string>
 </resources>

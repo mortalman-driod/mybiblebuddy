@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="offline_vault"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_offline_short"
+        android:shortcutLongLabel="@string/shortcut_offline_long">
+        <intent
+            android:action="com.mybiblebuddy.app.OPEN_OFFLINE"
+            android:targetPackage="com.mybiblebuddy.app"
+            android:targetClass="com.mybiblebuddy.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="offline_pdf_reader"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_pdf_short"
+        android:shortcutLongLabel="@string/shortcut_pdf_long">
+        <intent
+            android:action="com.mybiblebuddy.app.PICK_OFFLINE_PDF"
+            android:targetPackage="com.mybiblebuddy.app"
+            android:targetClass="com.mybiblebuddy.app.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -938,7 +938,29 @@ export function OriginalPdfViewer({
       return;
     }
 
-    if (pageTextParagraphs.length === 0) return;
+    if (pageTextParagraphs.length === 0) {
+      if (currentPage < numPages) {
+        const nextPage = currentPage + 1;
+        const cachedNext = pageParagraphsMapRef.current.get(nextPage);
+        setContinuousReading(true);
+        if (cachedNext && cachedNext.length > 0) {
+          setIsReadingCurrentPage(true);
+          scrollToPage(nextPage);
+          await tts.speakParagraphs({
+            title: `${book.title} (Page ${nextPage})`,
+            subtitle: book.author || 'Christian Classics',
+            sourceKind: 'book',
+            sourceId: book.id,
+            chapterIndex: nextPage,
+            paragraphs: cachedNext,
+          });
+        } else {
+          pendingReadTargetRef.current = { page: nextPage, snippet: '__PAGE_TOP__' };
+          scrollToPage(nextPage);
+        }
+      }
+      return;
+    }
 
     setIsReadingCurrentPage(true);
     setContinuousReading(true);
@@ -1048,7 +1070,7 @@ export function OriginalPdfViewer({
         <div className="flex items-center gap-2">
           <button
             onClick={handleToggleVoiceReader}
-            disabled={loading || pageTextParagraphs.length === 0}
+            disabled={loading || (pageTextParagraphs.length === 0 && currentPage >= numPages)}
             className={`touch-target px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 transition-all shadow-sm ${
               isSpeaking && isReadingCurrentPage
                 ? 'btn-sanctuary-cedar text-white'
@@ -1314,8 +1336,8 @@ export function OriginalPdfViewer({
         <div
           ref={scrollAreaRef}
           onScroll={handleContainerScroll}
-          className="flex-1 overflow-y-auto overflow-x-auto p-3 sm:p-5 bg-[var(--bg-secondary)]/60 select-text"
-          style={{ WebkitOverflowScrolling: 'touch' }}
+          className="flex-1 overflow-y-auto overflow-x-auto overscroll-contain p-3 sm:p-5 bg-[var(--bg-secondary)]/60 select-text"
+          style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y pinch-zoom' }}
         >
           {loading && (
             <div className="flex flex-col items-center justify-center gap-3 text-center py-24">

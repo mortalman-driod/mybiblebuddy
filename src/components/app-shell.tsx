@@ -734,14 +734,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </button>
 
-          <button
-            onClick={() => void handleInstallClick()}
-            className="touch-target w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl btn-sanctuary text-xs font-bold text-white shadow-sm"
-            title="Download & Install App on PC or Mobile"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download / Install App</span>
-          </button>
+          {typeof window !== 'undefined' &&
+          (window as unknown as { MyBibleBuddyNative?: { openOfflineSanctuary?: () => void } }).MyBibleBuddyNative?.openOfflineSanctuary ? (
+            <button
+              onClick={() =>
+                (window as unknown as { MyBibleBuddyNative?: { openOfflineSanctuary?: () => void } }).MyBibleBuddyNative?.openOfflineSanctuary?.()
+              }
+              className="touch-target w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl btn-sanctuary text-xs font-bold text-white shadow-sm"
+              title="Open Offline KJV Bible, Devotionals & Continuous PDF Reader"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Offline Vault (PDF &amp; KJV)</span>
+            </button>
+          ) : (
+            <button
+              onClick={() => void handleInstallClick()}
+              className="touch-target w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl btn-sanctuary text-xs font-bold text-white shadow-sm"
+              title="Download & Install App on PC or Mobile"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download / Install App</span>
+            </button>
+          )}
 
           <div className="flex items-center justify-between px-1 text-[10px] text-[var(--text-muted)] pt-1">
             <span>157 Books Offline</span>
