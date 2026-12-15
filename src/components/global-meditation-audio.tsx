@@ -585,14 +585,14 @@ export function GlobalMeditationAudio() {
           aria-label="Background Meditation Music"
           className={`fixed z-40 transition-all duration-300 ${
             tts.state !== 'idle'
-              ? 'bottom-32 md:bottom-20 right-4'
-              : 'bottom-20 md:bottom-4 right-4 left-4 sm:left-auto sm:w-88'
+              ? 'bottom-32 md:bottom-20 right-4 left-4 sm:left-auto sm:w-[400px] sm:max-w-[calc(100vw-2rem)]'
+              : 'bottom-20 md:bottom-4 right-4 left-4 sm:left-auto sm:w-[400px] sm:max-w-[calc(100vw-2rem)]'
           }`}
         >
-          <div className="flex items-center gap-2.5 p-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/95 backdrop-blur-xl shadow-2xl ring-1 ring-white/10">
+          <div className="flex items-center gap-2 p-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/95 backdrop-blur-xl shadow-2xl ring-1 ring-white/10 overflow-hidden">
             <Link
               href="/meditate"
-              className="touch-target relative w-10 h-10 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] flex items-center justify-center shrink-0 group transition-all"
+              className="touch-target relative w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] flex items-center justify-center shrink-0 group transition-all"
               title="Open Sanctuary Meditation"
             >
               <Disc3
@@ -609,17 +609,17 @@ export function GlobalMeditationAudio() {
               )}
             </Link>
 
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold)]">
-                  {isDucked ? '🕊️ Soaking Softly' : '🎵 Sanctuary Music'}
+            <div className="flex-1 min-w-0 overflow-hidden">
+              <div className="flex items-center gap-1 min-w-0">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold)] truncate">
+                  {isDucked ? '🕊️ Soaking' : '🎵 Sanctuary'}
                 </span>
                 {isYoutube && (
-                  <span className="text-[9px] px-1 py-0.2 rounded bg-red-500/20 text-red-400 font-bold">
-                    YouTube
+                  <span className="shrink-0 text-[9px] px-1 py-0.2 rounded bg-red-500/20 text-red-400 font-bold">
+                    YT
                   </span>
                 )}
-                <span className="text-[10px] text-[var(--text-muted)]">
+                <span className="shrink-0 text-[10px] text-[var(--text-muted)] tabular-nums">
                   {formatTime(player.currentTime)} / {formatTime(player.duration)}
                 </span>
               </div>
@@ -628,7 +628,7 @@ export function GlobalMeditationAudio() {
               </p>
             </div>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-0.5 shrink-0">
               {/* Optional Video Toggle button for YouTube streams */}
               {isYoutube && (
                 <button

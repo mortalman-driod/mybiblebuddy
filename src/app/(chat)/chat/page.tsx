@@ -806,7 +806,7 @@ export default function PersonalAiChatPage() {
       </div>
 
       {/* STICKY BOTTOM INPUT BAR */}
-      <div className="sticky bottom-4 z-20 pt-2">
+      <div className="sticky bottom-20 md:bottom-4 z-20 pt-2">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -818,7 +818,7 @@ export default function PersonalAiChatPage() {
           <button
             type="button"
             onClick={handleToggleDictation}
-            className={`p-2.5 rounded-xl transition-all ${
+            className={`shrink-0 p-2.5 rounded-xl transition-all ${
               speech.isListening
                 ? 'bg-rose-600 text-white animate-pulse'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]'
@@ -841,13 +841,13 @@ export default function PersonalAiChatPage() {
                 ? 'Listening to your voice... speak freely...'
                 : 'Talk to Selah about anything on your heart, Scripture, or life...'
             }
-            className="flex-1 bg-transparent border-0 px-2 py-2 text-xs sm:text-sm font-reading-serif focus:outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="flex-1 min-w-0 bg-transparent border-0 px-2 py-2 text-xs sm:text-sm font-reading-serif focus:outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
 
           <button
             type="submit"
             disabled={!input.trim() || isThinking}
-            className="px-4 py-2.5 rounded-xl btn-sanctuary-gold text-white font-bold text-xs flex items-center gap-1.5 shadow-xs disabled:opacity-40 active:scale-95 transition-all"
+            className="shrink-0 px-4 py-2.5 rounded-xl btn-sanctuary-gold text-white font-bold text-xs flex items-center gap-1.5 shadow-xs disabled:opacity-40 active:scale-95 transition-all"
             title="Send message"
           >
             <span>Send</span>

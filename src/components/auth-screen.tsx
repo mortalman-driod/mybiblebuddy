@@ -137,6 +137,7 @@ export function AuthScreen({
   const [showPassword, setShowPassword] = useState(false);
 
   const [isGoogleAuthenticating, setIsGoogleAuthenticating] = useState(false);
+  const [gsiRendered, setGsiRendered] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -254,6 +255,7 @@ export function AuthScreen({
           const container = document.getElementById('gsi-button-target');
           if (container) {
             container.innerHTML = '';
+            const safeWidth = container.clientWidth > 50 ? Math.min(container.clientWidth, 380) : 300;
             window.google.accounts.id.renderButton(container, {
               type: 'standard',
               theme: theme === 'dark' ? 'filled_black' : 'outline',
@@ -261,8 +263,9 @@ export function AuthScreen({
               text: mode === 'signup' ? 'signup_with' : 'signin_with',
               shape: 'rectangular',
               logo_alignment: 'left',
-              width: container.offsetWidth > 50 ? container.offsetWidth : 360,
+              width: safeWidth,
             });
+            setGsiRendered(container.childElementCount > 0);
           }
         } catch (gisErr) {
           console.warn('GIS initialization notice:', gisErr);
@@ -709,60 +712,64 @@ export function AuthScreen({
               </div>
             )}
 
-            {/* Native Google Identity Services Button Container */}
+            {/* Native Google Identity Services Button Container (renders when GIS is available) */}
             <div
               id="gsi-button-target"
-              className="w-full flex justify-center min-h-[44px]"
+              className={`w-full flex justify-center overflow-hidden rounded-lg ${
+                gsiRendered ? 'min-h-[44px]' : 'h-0'
+              }`}
             />
 
-            {/* Fallback Custom 1-Click Google Authentication Button */}
-            <button
-              type="button"
-              disabled={isGoogleAuthenticating}
-              onClick={() => {
-                if (typeof window !== 'undefined' && window.google?.accounts?.id) {
-                  window.google.accounts.id.prompt((notification: unknown) => {
-                    const n = notification as { isNotDisplayed?: () => boolean; isSkippedMoment?: () => boolean };
-                    if (n?.isNotDisplayed?.() || n?.isSkippedMoment?.()) {
-                      void handleOneClickGoogleButton();
-                    }
-                  });
-                } else {
-                  void handleOneClickGoogleButton();
-                }
-              }}
-              className="touch-target w-full py-3 px-4 rounded-lg bg-white text-slate-900 hover:bg-slate-50 text-xs sm:text-sm font-semibold flex items-center justify-center gap-3 border border-slate-200 shadow-sm transition-all"
-            >
-              {isGoogleAuthenticating ? (
-                <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
-              ) : (
-                <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
-                  <path
-                    fill="#4285F4"
-                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
-                  />
-                </svg>
-              )}
-              <span>
-                {isGoogleAuthenticating
-                  ? 'Connecting to Google...'
-                  : mode === 'login'
-                    ? 'Continue with Google'
-                    : 'Sign up with Google'}
-              </span>
-            </button>
+            {/* Custom 1-Click Google Authentication Button (shown whenever GSI iframe isn't mounted) */}
+            {!gsiRendered && (
+              <button
+                type="button"
+                disabled={isGoogleAuthenticating}
+                onClick={() => {
+                  if (typeof window !== 'undefined' && window.google?.accounts?.id) {
+                    window.google.accounts.id.prompt((notification: unknown) => {
+                      const n = notification as { isNotDisplayed?: () => boolean; isSkippedMoment?: () => boolean };
+                      if (n?.isNotDisplayed?.() || n?.isSkippedMoment?.()) {
+                        void handleOneClickGoogleButton();
+                      }
+                    });
+                  } else {
+                    void handleOneClickGoogleButton();
+                  }
+                }}
+                className="touch-target w-full py-3 px-4 rounded-lg bg-white text-slate-900 hover:bg-slate-50 text-xs sm:text-sm font-semibold flex items-center justify-center gap-3 border border-slate-200 shadow-sm transition-all"
+              >
+                {isGoogleAuthenticating ? (
+                  <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
+                ) : (
+                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                    <path
+                      fill="#4285F4"
+                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                    />
+                  </svg>
+                )}
+                <span>
+                  {isGoogleAuthenticating
+                    ? 'Connecting to Google...'
+                    : mode === 'login'
+                      ? 'Continue with Google'
+                      : 'Sign up with Google'}
+                </span>
+              </button>
+            )}
 
             <div className="relative flex py-1 items-center">
               <div className="flex-grow border-t border-[var(--border-subtle)]" />

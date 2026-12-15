@@ -105,13 +105,27 @@ export function SpiritualAvatarSeal({
   className?: string;
   name?: string;
 }) {
+  const [imgFailed, setImgFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setImgFailed(false);
+  }, [id]);
+
   // If it's a real uploaded user photo (base64 or remote URL)
-  if (id.startsWith('data:image/') || id.startsWith('http://') || id.startsWith('https://') || id.startsWith('/uploads/')) {
+  if (
+    !imgFailed &&
+    (id.startsWith('data:image/') ||
+      id.startsWith('http://') ||
+      id.startsWith('https://') ||
+      id.startsWith('/uploads/'))
+  ) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={id}
         alt={name}
+        referrerPolicy="no-referrer"
+        onError={() => setImgFailed(true)}
         className={`${className} object-cover rounded-full border border-amber-500/40 shadow-xs`}
       />
     );
